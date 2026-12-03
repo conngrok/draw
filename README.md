@@ -1,18 +1,19 @@
 # Draw
 
-A simple drawing page for little hands. Tap a colour, then draw.
+A simple neon drawing page for little hands. Tap a colour, then draw on the black page.
 
 Address once published: **https://conngrok.github.io/draw/**
 
-This is a public page with no password and no tracking. It is a separate GitHub repo (`conngrok/draw`), so it will not touch The Fife Gazette or its password lock.
+This is a public page with no password and no tracking. It is a separate GitHub repo (`conngrok/draw`), so it will not touch The Fife Gazette or its password lock. It costs nothing to run.
 
 ## How to use it
 
-- Tap a colour, then draw with a finger or the mouse.
-- The three dots pick a thin, medium or thick brush.
+- Tap a colour, then draw with a finger or the mouse. Lines glow, like a neon pen.
+- The three dots pick a thin, medium or thick line.
 - The rubber is the eraser.
-- The bin clears the page, but only if you hold it down or tap it twice, so it is hard to wipe by accident.
-- The small arrow in the corner saves a picture (meant for a grown-up).
+- When a picture is finished, tap the green tick. You can **Save** it into the gallery on this device, or **Delete** it (hold the bin, or tap it twice) to start a new blank page.
+- The grid button opens the saved pictures. Tap one to see it big. You can delete it from there (it asks you to confirm), and there is a smaller download button if you want a copy.
+- Pictures are stored only on that phone, tablet or computer, not on the internet.
 - On a phone or tablet you can use **Add to Home Screen** for a full-screen app with its own icon. After the first visit it also works offline.
 
 ## Publishing
