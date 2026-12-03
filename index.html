@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#2A2D34">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Draw">
@@ -22,7 +23,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background: #2A2D34;
+      background: #000000;
       overflow: hidden;
       touch-action: none;
       overscroll-behavior: none;
@@ -36,6 +37,16 @@
     body {
       position: fixed;
       inset: 0;
+    }
+    * {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    button {
+      touch-action: manipulation;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
     }
     #app {
       display: flex;
@@ -51,7 +62,7 @@
       flex: 1 1 auto;
       min-width: 0;
       min-height: 0;
-      background: #ffffff;
+      background: #000000;
       touch-action: none;
     }
     #board {
@@ -70,31 +81,375 @@
       display: none;
       z-index: 2;
     }
-    #save {
+    .corner-btn {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      top: calc(8px + env(safe-area-inset-top, 0px));
-      right: calc(8px + env(safe-area-inset-right, 0px));
-      width: 40px;
-      height: 40px;
+      width: 72px;
+      height: 72px;
+      min-width: 72px;
+      min-height: 72px;
       padding: 0;
-      border: 0;
-      border-radius: 10px;
-      background: rgba(42, 45, 52, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      background: rgba(16, 16, 22, 0.88);
       color: #fff;
       cursor: pointer;
       z-index: 3;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
     }
-    #save:focus {
-      outline: none;
+    .corner-btn:focus { outline: none; }
+    .corner-btn:focus-visible {
+      box-shadow: 0 0 0 3px #00E5FF, 0 0 12px #00E5FF;
     }
-    #save:focus-visible {
-      box-shadow: 0 0 0 3px #FFCC00;
+    .corner-btn:disabled {
+      opacity: 0.35;
+    }
+    #gallery {
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      left: calc(8px + env(safe-area-inset-left, 0px));
+    }
+    #gallery.has-pics {
+      box-shadow: 0 0 16px 2px rgba(0, 229, 255, 0.45);
+    }
+    #gallery.pulse {
+      animation: gal-pulse 0.6s ease-out;
+    }
+    @keyframes gal-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.9); }
+      100% { box-shadow: 0 0 16px 2px rgba(0, 229, 255, 0.45); }
+    }
+    #gallery-count {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 11px;
+      background: #39FF14;
+      color: #041404;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 22px;
+      text-align: center;
+      display: none;
+    }
+    #gallery.has-pics #gallery-count { display: block; }
+    #done {
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      right: calc(8px + env(safe-area-inset-right, 0px));
+    }
+    #done.ready {
+      background: #16301a;
+      border-color: #39FF14;
+      box-shadow: 0 0 16px 2px rgba(57, 255, 20, 0.5);
+    }
+
+    #app.reviewing #palette,
+    #app.reviewing #done,
+    #app.reviewing #gallery,
+    #app.reviewing #cursor {
+      display: none !important;
+    }
+    #app.reviewing #board {
+      pointer-events: none;
+    }
+
+    #review {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      flex-direction: column;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+    #review.open {
+      display: flex;
+    }
+    #review-bar {
+      pointer-events: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.82) 70%, rgba(0,0,0,0));
+      padding: 20px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(16px + env(safe-area-inset-left, 0px));
+      padding-right: calc(16px + env(safe-area-inset-right, 0px));
+    }
+    .review-btn {
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      min-height: 96px;
+      margin: 0 14px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #review-back {
+      width: 64px;
+      height: 64px;
+      min-width: 64px;
+      min-height: 64px;
+      margin-right: 20px;
+      background: #1A1C24;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    #review-save {
+      background: #0d3b22;
+      box-shadow: 0 0 0 3px #39FF14, 0 0 22px rgba(57, 255, 20, 0.85);
+    }
+    #review-delete {
+      background: #3a1218;
+      box-shadow: 0 0 0 3px #FF2E55, 0 0 22px rgba(255, 46, 85, 0.7);
+      overflow: visible;
+    }
+    #review-delete .ring {
+      position: absolute;
+      inset: -6px;
+      width: 108px;
+      height: 108px;
+      pointer-events: none;
+      transform: rotate(-90deg);
+    }
+    #review-delete .ring circle {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+    }
+    #review-delete.holding .ring circle {
+      stroke: #00E5FF;
+      transition: stroke-dashoffset 0.8s linear;
+      stroke-dashoffset: 0;
+    }
+    @media (max-width: 420px) {
+      .review-btn {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+        min-height: 80px;
+        margin: 0 10px;
+      }
+      #review-delete .ring {
+        width: 92px;
+        height: 92px;
+        inset: -6px;
+      }
+    }
+
+    #backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 8;
+    }
+    #backdrop.open { display: block; }
+
+    #drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 400px;
+      max-width: 88%;
+      background: #0b0b10;
+      z-index: 9;
+      -webkit-transform: translateX(-105%);
+      transform: translateX(-105%);
+      -webkit-transition: -webkit-transform 0.25s ease;
+      transition: transform 0.25s ease;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      box-shadow: 8px 0 28px rgba(0,0,0,0.55);
+    }
+    #drawer.open {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+    }
+    #drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px 10px 6px;
+    }
+    #drawer-close {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      min-height: 56px;
+      border: 0;
+      border-radius: 50%;
+      background: #1A1C24;
+      color: #fff;
+      cursor: pointer;
+    }
+    #gallery-grid {
+      display: block;
+      padding: 8px 10px 20px;
+      font-size: 0;
+    }
+    .gallery-thumb {
+      display: inline-block;
+      width: 31%;
+      margin: 1%;
+      vertical-align: top;
+      position: relative;
+      padding: 0;
+      border: 0;
+      background: #15151c;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .gallery-thumb:after {
+      content: "";
+      display: block;
+      padding-top: 100%;
+    }
+    .gallery-thumb img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #gallery-empty {
+      display: none;
+      color: #6a6a75;
+      text-align: center;
+      font-size: 16px;
+      padding: 40px 16px;
+    }
+    #gallery-empty.show { display: block; }
+
+    #viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      background: #000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #viewer.open { display: flex; }
+    #viewer-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      -webkit-touch-callout: none;
+    }
+    #viewer-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
+    }
+    #viewer-close {
+      position: absolute;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      right: calc(10px + env(safe-area-inset-right, 0px));
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      min-height: 56px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(26,28,36,0.9);
+      color: #fff;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .viewer-btn {
+      width: 72px;
+      height: 72px;
+      min-width: 72px;
+      min-height: 72px;
+      margin: 0 12px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #1A1C24;
+      color: #fff;
+      cursor: pointer;
+    }
+    #viewer-delete {
+      background: #3a1218;
+      box-shadow: 0 0 0 2px #FF2E55;
+    }
+    #viewer-download {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      opacity: 0.75;
+      background: #1A1C24;
+    }
+
+    #confirm {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 14;
+      background: rgba(0,0,0,0.72);
+      align-items: center;
+      justify-content: center;
+    }
+    #confirm.open { display: flex; }
+    #confirm-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #14141c;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .confirm-btn {
+      width: 88px;
+      height: 88px;
+      min-width: 88px;
+      min-height: 88px;
+      margin: 0 16px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    #confirm-cancel {
+      background: #1A1C24;
+      color: #fff;
+    }
+    #confirm-ok {
+      background: #3a1218;
+      box-shadow: 0 0 0 3px #FF2E55, 0 0 16px rgba(255,46,85,0.6);
     }
     #flash {
       position: absolute;
@@ -114,7 +469,7 @@
     #palette {
       display: flex;
       flex-shrink: 0;
-      background: #2A2D34;
+      background: #07070A;
       box-sizing: border-box;
       touch-action: manipulation;
     }
@@ -140,21 +495,28 @@
     .swatch:focus, .tool:focus {
       outline: none;
     }
+    .swatch {
+      box-shadow: 0 0 12px 1px rgba(255, 255, 255, 0.12);
+    }
     .swatch[data-color="#FFFFFF"] {
-      box-shadow: inset 0 0 0 2px #c8c8c8;
+      box-shadow: inset 0 0 0 1px #8a8a8a, 0 0 12px 1px rgba(255, 255, 255, 0.35);
     }
     .swatch.selected, .tool.selected {
-      box-shadow: 0 0 0 3px #2A2D34, 0 0 0 6px #FFCC00;
+      box-shadow: 0 0 0 2px #07070A, 0 0 0 5px #FFFFFF, 0 0 18px 4px rgba(255, 255, 255, 0.75);
     }
     .swatch[data-color="#FFFFFF"].selected {
-      box-shadow: inset 0 0 0 2px #c8c8c8, 0 0 0 3px #2A2D34, 0 0 0 6px #FFCC00;
+      box-shadow: inset 0 0 0 1px #8a8a8a, 0 0 0 2px #07070A, 0 0 0 5px #FFFFFF, 0 0 18px 4px rgba(255, 255, 255, 0.85);
     }
     .tool {
-      background: #3F4450;
+      background: #1A1C24;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #f4f4f6;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .tool.selected {
+      box-shadow: 0 0 0 2px #07070A, 0 0 0 5px #00E5FF, 0 0 18px 4px rgba(0, 229, 255, 0.8);
     }
     .tool svg {
       display: block;
@@ -180,7 +542,7 @@
       stroke-dashoffset: 213;
     }
     .tool-clear.holding .ring circle {
-      stroke: #FFCC00;
+      stroke: #00E5FF;
       transition: stroke-dashoffset 0.8s linear;
       stroke-dashoffset: 0;
     }
@@ -335,26 +697,99 @@
             <path d="M7 32h26" stroke="#f4f4f6" stroke-width="2" stroke-linecap="round" fill="none"></path>
           </svg>
         </button>
-        <button type="button" class="tool tool-clear" id="clear" aria-label="Clear drawing">
-          <svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
-            <circle cx="36" cy="36" r="34"></circle>
-          </svg>
-          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-            <path d="M8 11h18M13 11V8h8v3M11 11l1.2 16h9.6L23 11" fill="none" stroke="#f4f4f6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M15 15v8M19 15v8" fill="none" stroke="#f4f4f6" stroke-width="2.2" stroke-linecap="round"></path>
-          </svg>
-        </button>
       </div>
     </aside>
     <div id="stage">
       <canvas id="board"></canvas>
       <div id="flash"></div>
       <div id="cursor"></div>
-      <button type="button" id="save" aria-label="Save picture">
+      <button type="button" class="corner-btn" id="gallery" aria-label="Saved pictures">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect x="5" y="7" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
+          <rect x="18" y="7" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
+          <rect x="5" y="20" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
+          <rect x="18" y="20" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
+        </svg>
+        <span id="gallery-count">0</span>
+      </button>
+      <button type="button" class="corner-btn" id="done" aria-label="Finished" disabled>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M8 19l7 7 13-16" fill="none" stroke="#39FF14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <div id="review" aria-hidden="true">
+        <div id="review-bar">
+          <button type="button" class="review-btn" id="review-back" aria-label="Keep drawing">
+            <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+              <path d="M18 6L8 15l10 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button type="button" class="review-btn" id="review-save" aria-label="Save to gallery">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <rect x="8" y="12" width="20" height="20" rx="3" fill="none" stroke="#39FF14" stroke-width="2.6"></rect>
+              <path d="M24 26h10v10H24z" fill="none" stroke="#39FF14" stroke-width="2.6"></path>
+              <path d="M29 30v6M26 33h6" stroke="#39FF14" stroke-width="2.6" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <button type="button" class="review-btn" id="review-delete" aria-label="Delete picture">
+            <svg class="ring" viewBox="0 0 108 108" aria-hidden="true">
+              <circle cx="54" cy="54" r="50"></circle>
+            </svg>
+            <svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true">
+              <path d="M8 11h18M13 11V8h8v3M11 11l1.2 16h9.6L23 11" fill="none" stroke="#FFB0BE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M15 15v8M19 15v8" fill="none" stroke="#FFB0BE" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="backdrop"></div>
+  <aside id="drawer" aria-hidden="true" aria-label="Saved pictures">
+    <div id="drawer-head">
+      <button type="button" id="drawer-close" aria-label="Close gallery">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M7 7l12 12M19 7L7 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="gallery-empty">No pictures yet</div>
+    <div id="gallery-grid"></div>
+  </aside>
+  <div id="viewer" aria-hidden="true">
+    <button type="button" id="viewer-close" aria-label="Close picture">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M7 7l12 12M19 7L7 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <img id="viewer-img" alt="Saved picture">
+    <div id="viewer-bar">
+      <button type="button" class="viewer-btn" id="viewer-download" aria-label="Download picture">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
           <path d="M11 3v10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
           <path d="M6.5 9.5L11 14l4.5-4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
           <path d="M4 17h14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <button type="button" class="viewer-btn" id="viewer-delete" aria-label="Delete from gallery">
+        <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M8 11h18M13 11V8h8v3M11 11l1.2 16h9.6L23 11" fill="none" stroke="#FFB0BE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M15 15v8M19 15v8" fill="none" stroke="#FFB0BE" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="confirm" aria-hidden="true">
+    <div id="confirm-box">
+      <button type="button" class="confirm-btn" id="confirm-cancel" aria-label="Cancel">
+        <svg width="32" height="32" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M7 7l12 12M19 7L7 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <button type="button" class="confirm-btn" id="confirm-ok" aria-label="Confirm delete">
+        <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M8 11h18M13 11V8h8v3M11 11l1.2 16h9.6L23 11" fill="none" stroke="#FFB0BE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M15 15v8M19 15v8" fill="none" stroke="#FFB0BE" stroke-width="2.2" stroke-linecap="round"></path>
         </svg>
       </button>
     </div>
@@ -362,15 +797,15 @@
   <script>
 (function () {
   var COLORS = [
-    { hex: '#FF3B30', name: 'Red' },
-    { hex: '#FFCC00', name: 'Yellow' },
-    { hex: '#007AFF', name: 'Blue' },
-    { hex: '#34C759', name: 'Green' },
-    { hex: '#AF52DE', name: 'Purple' },
-    { hex: '#1C1C1E', name: 'Black' }
+    { hex: '#FF2E55', name: 'Red' },
+    { hex: '#FFE600', name: 'Yellow' },
+    { hex: '#00C8FF', name: 'Blue' },
+    { hex: '#39FF14', name: 'Green' },
+    { hex: '#D44BFF', name: 'Purple' },
+    { hex: '#FFFFFF', name: 'White' }
   ];
 
-  var PAPER = '#FFFFFF';
+  var PAPER = '#000000';
   var LONG_PRESS_MS = 800;
   var DOUBLE_TAP_MS = 450;
 
@@ -380,10 +815,24 @@
   var colorsEl = document.getElementById('colors');
   var cursorEl = document.getElementById('cursor');
   var flashEl = document.getElementById('flash');
-  var clearBtn = document.getElementById('clear');
   var eraserBtn = document.getElementById('eraser');
-  var saveBtn = document.getElementById('save');
+  var doneBtn = document.getElementById('done');
+  var galleryBtn = document.getElementById('gallery');
+  var reviewEl = document.getElementById('review');
+  var reviewSave = document.getElementById('review-save');
+  var reviewDelete = document.getElementById('review-delete');
+  var reviewBack = document.getElementById('review-back');
+  var drawerEl = document.getElementById('drawer');
+  var backdropEl = document.getElementById('backdrop');
+  var galleryGrid = document.getElementById('gallery-grid');
+  var galleryEmpty = document.getElementById('gallery-empty');
+  var galleryCount = document.getElementById('gallery-count');
+  var viewerEl = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewer-img');
+  var confirmEl = document.getElementById('confirm');
   var ctx = canvas.getContext('2d');
+  var ink = document.createElement('canvas');
+  var inkCtx = ink.getContext('2d');
 
   var dpr = 1;
   var color = COLORS[0].hex;
@@ -405,6 +854,30 @@
     target.addEventListener(type, fn, opts);
   }
 
+  function hexToRgb(hex) {
+    var h = (hex || '').replace('#', '');
+    return {
+      r: parseInt(h.slice(0, 2), 16) || 0,
+      g: parseInt(h.slice(2, 4), 16) || 0,
+      b: parseInt(h.slice(4, 6), 16) || 0
+    };
+  }
+
+  function rgba(hex, a) {
+    var c = hexToRgb(hex);
+    return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+  }
+
+  /* Soft halo around the 3/5/7px core. Layered strokes, not shadowBlur,
+     so an older Fire tablet stays smooth. */
+  function outerWidth(s) { return s * 3.2; }
+  function midWidth(s) { return s * 2; }
+  function highlightWidth(s) { return Math.max(1.2, s * 0.45); }
+
+  function glowShadow(hex) {
+    return '0 0 0 2px #07070A, 0 0 0 5px ' + hex + ', 0 0 18px 4px ' + hex;
+  }
+
   COLORS.forEach(function (c, i) {
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -412,6 +885,9 @@
     btn.setAttribute('data-color', c.hex);
     btn.setAttribute('aria-label', c.name);
     btn.style.background = c.hex;
+    if (i === 0) {
+      btn.style.boxShadow = glowShadow(c.hex);
+    }
     colorsEl.appendChild(btn);
   });
 
@@ -420,18 +896,17 @@
   }
 
   function updateCursorLook() {
-    var w = size;
-    cursorEl.style.width = w + 'px';
-    cursorEl.style.height = w + 'px';
+    var halo = outerWidth(size);
+    cursorEl.style.width = halo + 'px';
+    cursorEl.style.height = halo + 'px';
     if (erasing) {
-      cursorEl.style.background = 'rgba(255,255,255,0.55)';
-      cursorEl.style.border = '2px solid #555';
-    } else if (color === '#FFFFFF') {
-      cursorEl.style.background = 'rgba(255,255,255,0.8)';
-      cursorEl.style.border = '2px solid #888';
+      cursorEl.style.background = 'transparent';
+      cursorEl.style.border = '2px solid rgba(220,220,220,0.8)';
+      cursorEl.style.boxShadow = 'none';
     } else {
       cursorEl.style.background = color;
-      cursorEl.style.border = '2px solid rgba(255,255,255,0.9)';
+      cursorEl.style.border = '0';
+      cursorEl.style.boxShadow = '0 0 ' + Math.round(halo) + 'px 2px ' + color;
     }
   }
 
@@ -440,10 +915,14 @@
     erasing = false;
     var swatches = colorsEl.querySelectorAll('.swatch');
     for (var i = 0; i < swatches.length; i++) {
-      if (swatches[i].getAttribute('data-color') === hex) {
-        swatches[i].className = 'swatch selected';
+      var sw = swatches[i];
+      var swHex = sw.getAttribute('data-color');
+      if (swHex === hex) {
+        sw.className = 'swatch selected';
+        sw.style.boxShadow = glowShadow(hex);
       } else {
-        swatches[i].className = 'swatch';
+        sw.className = 'swatch';
+        sw.style.boxShadow = '';
       }
     }
     eraserBtn.className = 'tool';
@@ -466,6 +945,7 @@
     var swatches = colorsEl.querySelectorAll('.swatch');
     for (var i = 0; i < swatches.length; i++) {
       swatches[i].className = 'swatch';
+      swatches[i].style.boxShadow = '';
     }
     updateCursorLook();
   }
@@ -515,6 +995,17 @@
     }
   }
 
+  function prepareContext(c) {
+    if (c.setTransform) {
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.shadowBlur = 0;
+    c.shadowColor = 'rgba(0,0,0,0)';
+    c.globalAlpha = 1;
+  }
+
   function resizeCanvas() {
     var rect = canvas.getBoundingClientRect();
     var cssW = Math.max(1, rect.width);
@@ -522,101 +1013,103 @@
     dpr = window.devicePixelRatio || 1;
     if (dpr > 3) dpr = 3;
     if (dpr < 1) dpr = 1;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
-    if (ctx.setTransform) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    } else {
-      ctx.scale(dpr, dpr);
-    }
+    var w = Math.round(cssW * dpr);
+    var h = Math.round(cssH * dpr);
+    canvas.width = w;
+    canvas.height = h;
+    ink.width = w;
+    ink.height = h;
+    prepareContext(ctx);
+    prepareContext(inkCtx);
     redraw();
   }
 
-  function strokeStyle(stroke) {
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = stroke.color;
-    ctx.fillStyle = stroke.color;
-    ctx.lineWidth = stroke.size;
+  function setStrokeStyle(c, width, paint) {
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.strokeStyle = paint;
+    c.fillStyle = paint;
+    c.lineWidth = width;
+    c.shadowBlur = 0;
+    c.globalAlpha = 1;
   }
 
-  function drawStroke(stroke) {
+  function tracePoints(c, pts) {
+    c.beginPath();
+    c.moveTo(pts[0].x, pts[0].y);
+    if (pts.length === 2) {
+      c.lineTo(pts[1].x, pts[1].y);
+      return;
+    }
+    var i;
+    for (i = 1; i < pts.length - 1; i++) {
+      var midX = (pts[i].x + pts[i + 1].x) / 2;
+      var midY = (pts[i].y + pts[i + 1].y) / 2;
+      c.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+    }
+    var last = pts[pts.length - 1];
+    c.lineTo(last.x, last.y);
+  }
+
+  function paintLayer(c, pts, width, paint) {
+    if (!pts || !pts.length) return;
+    setStrokeStyle(c, width, paint);
+    if (pts.length === 1) {
+      c.beginPath();
+      c.arc(pts[0].x, pts[0].y, width / 2, 0, Math.PI * 2);
+      c.fill();
+      return;
+    }
+    tracePoints(c, pts);
+    c.stroke();
+  }
+
+  function drawStroke(stroke, target) {
+    var c = target || ctx;
     var pts = stroke.points;
     if (!pts || !pts.length) return;
-    strokeStyle(stroke);
-    if (pts.length === 1) {
-      ctx.beginPath();
-      ctx.arc(pts[0].x, pts[0].y, stroke.size / 2, 0, Math.PI * 2);
-      ctx.fill();
+    if (stroke.erase) {
+      paintLayer(c, pts, outerWidth(stroke.size) + 2, PAPER);
       return;
     }
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    if (pts.length === 2) {
-      ctx.lineTo(pts[1].x, pts[1].y);
-    } else {
-      var i;
-      for (i = 1; i < pts.length - 1; i++) {
-        var midX = (pts[i].x + pts[i + 1].x) / 2;
-        var midY = (pts[i].y + pts[i + 1].y) / 2;
-        ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
-      }
-      var last = pts[pts.length - 1];
-      ctx.lineTo(last.x, last.y);
-    }
-    ctx.stroke();
+    paintLayer(c, pts, outerWidth(stroke.size), rgba(stroke.color, 0.16));
+    paintLayer(c, pts, midWidth(stroke.size), rgba(stroke.color, 0.42));
+    paintLayer(c, pts, stroke.size, stroke.color);
+    paintLayer(c, pts, highlightWidth(stroke.size), 'rgba(255,255,255,0.85)');
   }
 
-  function drawSegment(stroke, fromIndex) {
-    var pts = stroke.points;
-    if (pts.length < 2) {
-      drawStroke(stroke);
-      return;
+  function fillPaper(c) {
+    c.save();
+    if (c.setTransform) c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = PAPER;
+    c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+    c.restore();
+    prepareContext(c);
+  }
+
+  function redrawInk() {
+    fillPaper(inkCtx);
+    var i;
+    for (i = 0; i < strokes.length; i++) {
+      drawStroke(strokes[i], inkCtx);
     }
-    strokeStyle(stroke);
-    ctx.beginPath();
-    if (pts.length === 2) {
-      ctx.moveTo(pts[0].x, pts[0].y);
-      ctx.lineTo(pts[1].x, pts[1].y);
-      ctx.stroke();
-      return;
+  }
+
+  function blit() {
+    if (ctx.setTransform) ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(ink, 0, 0);
+    prepareContext(ctx);
+    var id;
+    for (id in active) {
+      if (active.hasOwnProperty(id)) {
+        drawStroke(active[id], ctx);
+      }
     }
-    var i = Math.max(1, fromIndex);
-    var a = pts[i - 1];
-    var b = pts[i];
-    var startX, startY;
-    if (i === 1) {
-      startX = a.x;
-      startY = a.y;
-    } else {
-      startX = (pts[i - 2].x + a.x) / 2;
-      startY = (pts[i - 2].y + a.y) / 2;
-    }
-    var endX = (a.x + b.x) / 2;
-    var endY = (a.y + b.y) / 2;
-    ctx.moveTo(startX, startY);
-    ctx.quadraticCurveTo(a.x, a.y, endX, endY);
-    ctx.stroke();
   }
 
   function redraw() {
-    var w = canvas.width;
-    var h = canvas.height;
-    ctx.save();
-    if (ctx.setTransform) ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = PAPER;
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-    if (ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var i, id;
-    for (i = 0; i < strokes.length; i++) {
-      drawStroke(strokes[i]);
-    }
-    for (id in active) {
-      if (active.hasOwnProperty(id)) {
-        drawStroke(active[id]);
-      }
-    }
+    redrawInk();
+    blit();
   }
 
   function pointFromEvent(e) {
@@ -628,10 +1121,11 @@
     var stroke = {
       color: currentPaint(),
       size: size,
+      erase: erasing,
       points: [{ x: x, y: y }]
     };
     active[id] = stroke;
-    drawStroke(stroke);
+    blit();
   }
 
   function moveStroke(id, x, y) {
@@ -642,7 +1136,6 @@
     var dy = y - last.y;
     if (dx * dx + dy * dy < 0.25) return;
     stroke.points.push({ x: x, y: y });
-    drawSegment(stroke, stroke.points.length - 1);
   }
 
   function endStroke(id) {
@@ -650,7 +1143,9 @@
     if (!stroke) return;
     delete active[id];
     strokes.push(stroke);
-    drawStroke(stroke);
+    drawStroke(stroke, inkCtx);
+    blit();
+    updateDoneState();
   }
 
   function handleDown(e) {
@@ -690,6 +1185,7 @@
       var p = pointFromEvent(evs[i]);
       moveStroke(id, p.x, p.y);
     }
+    blit();
   }
 
   function handleUp(e) {
@@ -735,7 +1231,10 @@
           moveStroke(t.identifier, p.x, p.y);
         }
       }
-      if (any) e.preventDefault();
+      if (any) {
+        e.preventDefault();
+        blit();
+      }
     });
     addNonPassive(document, 'touchend', function (e) {
       var i, t;
@@ -763,9 +1262,19 @@
     }
   });
 
-  /* Block zoom, scroll, the context menu and text selection while drawing. */
+
+  /* Block zoom, scroll, the context menu, callouts and text selection. */
   addNonPassive(document, 'touchmove', function (e) {
-    e.preventDefault();
+    var target = e.target;
+    var allowScroll = false;
+    while (target && target !== document) {
+      if (target.id === 'drawer' || target.id === 'gallery-grid' || (target.className && String(target.className).indexOf('gallery-thumb') !== -1)) {
+        allowScroll = true;
+        break;
+      }
+      target = target.parentNode;
+    }
+    if (!allowScroll) e.preventDefault();
   });
   addNonPassive(document, 'gesturestart', function (e) { e.preventDefault(); });
   addNonPassive(document, 'gesturechange', function (e) { e.preventDefault(); });
@@ -773,34 +1282,99 @@
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { e.preventDefault(); });
   document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); }, true);
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
       e.preventDefault();
     }
+  });
+  /* Stop iOS double-tap zoom, but let the delete button keep its double-tap. */
+  var lastTouchEnd = 0;
+  addNonPassive(document, 'touchend', function (e) {
+    var now = Date.now();
+    var el = e.target;
+    var isDelete = false;
+    while (el && el !== document) {
+      if (el.id === 'review-delete') { isDelete = true; break; }
+      el = el.parentNode;
+    }
+    if (!isDelete && now - lastTouchEnd <= 350) {
+      e.preventDefault();
+    }
+    lastTouchEnd = now;
   });
 
   var clearTimer = null;
   var clearHoldStart = 0;
   var lastClearTap = 0;
   var clearedByHold = false;
+  var reviewing = false;
+  var memPics = [];
+  var useMem = false;
+  var viewingId = null;
+  var pendingDeleteId = null;
+  var objectUrls = [];
+
+  function updateDoneState() {
+    var has = strokes.length > 0;
+    doneBtn.disabled = !has;
+    doneBtn.className = has ? 'corner-btn ready' : 'corner-btn';
+  }
+
+  function finishActive() {
+    var ids = [];
+    var id;
+    for (id in active) {
+      if (active.hasOwnProperty(id)) ids.push(id);
+    }
+    var i;
+    for (i = 0; i < ids.length; i++) {
+      endStroke(ids[i]);
+    }
+  }
+
+  function openReview() {
+    finishActive();
+    if (!strokes.length) return;
+    reviewing = true;
+    app.classList.add('reviewing');
+    reviewEl.classList.add('open');
+    reviewEl.setAttribute('aria-hidden', 'false');
+    fitApp();
+    resizeCanvas();
+  }
+
+  function closeReview() {
+    reviewing = false;
+    app.classList.remove('reviewing');
+    reviewEl.classList.remove('open');
+    reviewEl.setAttribute('aria-hidden', 'true');
+    cancelClearHold();
+    fitApp();
+    resizeCanvas();
+    updateDoneState();
+  }
+
+  function newPage() {
+    strokes = [];
+    active = {};
+    redraw();
+    closeReview();
+    updateDoneState();
+    flashEl.className = 'on';
+    setTimeout(function () { flashEl.className = ''; }, 400);
+  }
+
+  function doClear() {
+    newPage();
+  }
 
   function cancelClearHold() {
     if (clearTimer) {
       clearTimeout(clearTimer);
       clearTimer = null;
     }
-    clearBtn.className = clearBtn.className.replace(/\bholding\b/g, '').replace(/\s+/g, ' ').replace(/^\s|\s$/g, '') || 'tool tool-clear';
-    if (clearBtn.className.indexOf('tool-clear') === -1) {
-      clearBtn.className = 'tool tool-clear';
-    }
-  }
-
-  function doClear() {
-    strokes = [];
-    active = {};
-    redraw();
-    flashEl.className = 'on';
-    setTimeout(function () { flashEl.className = ''; }, 400);
+    if (reviewDelete) reviewDelete.className = 'review-btn';
   }
 
   function onClearDown(e) {
@@ -808,13 +1382,12 @@
     e.stopPropagation();
     clearedByHold = false;
     cancelClearHold();
-    /* Retrigger the CSS animation if they press again quickly. */
-    void clearBtn.offsetWidth;
-    clearBtn.className = 'tool tool-clear holding';
+    void reviewDelete.offsetWidth;
+    reviewDelete.className = 'review-btn holding';
     clearHoldStart = Date.now();
     clearTimer = setTimeout(function () {
       clearedByHold = true;
-      doClear();
+      newPage();
       cancelClearHold();
     }, LONG_PRESS_MS);
   }
@@ -832,7 +1405,7 @@
     if (held >= LONG_PRESS_MS) return;
     var now = Date.now();
     if (lastClearTap && now - lastClearTap <= DOUBLE_TAP_MS) {
-      doClear();
+      newPage();
       lastClearTap = 0;
     } else {
       lastClearTap = now;
@@ -848,67 +1421,389 @@
   }
 
   if (window.PointerEvent) {
-    clearBtn.addEventListener('pointerdown', onClearDown);
-    clearBtn.addEventListener('pointerup', onClearUp);
-    clearBtn.addEventListener('pointerleave', onClearCancel);
-    clearBtn.addEventListener('pointercancel', onClearCancel);
+    reviewDelete.addEventListener('pointerdown', onClearDown);
+    reviewDelete.addEventListener('pointerup', onClearUp);
+    reviewDelete.addEventListener('pointerleave', onClearCancel);
+    reviewDelete.addEventListener('pointercancel', onClearCancel);
   } else {
-    clearBtn.addEventListener('mousedown', onClearDown);
-    clearBtn.addEventListener('mouseup', onClearUp);
-    clearBtn.addEventListener('mouseleave', onClearCancel);
-    addNonPassive(clearBtn, 'touchstart', onClearDown);
-    addNonPassive(clearBtn, 'touchend', onClearUp);
-    addNonPassive(clearBtn, 'touchcancel', onClearCancel);
+    reviewDelete.addEventListener('mousedown', onClearDown);
+    reviewDelete.addEventListener('mouseup', onClearUp);
+    reviewDelete.addEventListener('mouseleave', onClearCancel);
+    addNonPassive(reviewDelete, 'touchstart', onClearDown);
+    addNonPassive(reviewDelete, 'touchend', onClearUp);
+    addNonPassive(reviewDelete, 'touchcancel', onClearCancel);
   }
 
-  function savePicture() {
-    function afterBlob(blob, dataUrl) {
-      var file;
-      try {
-        file = blob ? new File([blob], 'draw.png', { type: 'image/png' }) : null;
-      } catch (err) {
-        file = null;
-      }
-      if (file && navigator.canShare) {
-        try {
-          if (navigator.canShare({ files: [file] })) {
-            navigator.share({ files: [file], title: 'Draw' }).catch(function () {});
-            return;
-          }
-        } catch (err) {}
-      }
-      var href = dataUrl;
-      if (!href && blob) {
-        href = URL.createObjectURL(blob);
-      }
-      if (!href) return;
-      var a = document.createElement('a');
-      a.href = href;
-      a.download = 'draw.png';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () {
-        document.body.removeChild(a);
-        if (blob) {
-          try { URL.revokeObjectURL(href); } catch (err) {}
-        }
-      }, 1000);
-    }
-
-    if (canvas.toBlob) {
-      canvas.toBlob(function (blob) { afterBlob(blob, null); }, 'image/png');
-    } else {
-      afterBlob(null, canvas.toDataURL('image/png'));
-    }
-  }
-
-  saveBtn.addEventListener('click', function (e) {
+  doneBtn.addEventListener('click', function (e) {
     e.preventDefault();
-    savePicture();
+    openReview();
   });
-  saveBtn.addEventListener('pointerdown', function (e) {
-    e.stopPropagation();
+  doneBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  reviewBack.addEventListener('click', function (e) {
+    e.preventDefault();
+    closeReview();
+  });
+  reviewSave.addEventListener('click', function (e) {
+    e.preventDefault();
+    saveToGallery(null);
+  });
+
+  var DB_NAME = 'draw-gallery';
+  var DB_VERSION = 1;
+  var STORE = 'pictures';
+
+  function openDb(cb, errCb) {
+    if (!window.indexedDB) {
+      if (errCb) errCb(new Error('no-idb'));
+      return;
+    }
+    var req;
+    try {
+      req = indexedDB.open(DB_NAME, DB_VERSION);
+    } catch (err) {
+      if (errCb) errCb(err);
+      return;
+    }
+    req.onupgradeneeded = function () {
+      var db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) {
+        var store = db.createObjectStore(STORE, { keyPath: 'id' });
+        try { store.createIndex('created', 'created', { unique: false }); } catch (e2) {}
+      }
+    };
+    req.onsuccess = function () { cb(req.result); };
+    req.onerror = function () { if (errCb) errCb(req.error); };
+  }
+
+  function blobToBuffer(blob, cb, errCb) {
+    var r = new FileReader();
+    r.onload = function () { cb(r.result); };
+    r.onerror = function () { if (errCb) errCb(r.error); };
+    r.readAsArrayBuffer(blob);
+  }
+
+  function bufferToBlob(buf, type) {
+    return new Blob([buf], { type: type || 'image/png' });
+  }
+
+  function canvasToBlob(c, cb) {
+    if (c.toBlob) {
+      c.toBlob(function (b) {
+        if (b) cb(b);
+        else dataUrlToBlob(c.toDataURL('image/png'), cb);
+      }, 'image/png');
+    } else {
+      dataUrlToBlob(c.toDataURL('image/png'), cb);
+    }
+  }
+
+  function dataUrlToBlob(dataUrl, cb) {
+    try {
+      var parts = dataUrl.split(',');
+      var mime = 'image/png';
+      var m = parts[0].match(/:(.*?);/);
+      if (m && m[1]) mime = m[1];
+      var bin = atob(parts[1]);
+      var arr = new Uint8Array(bin.length);
+      var i;
+      for (i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], { type: mime }));
+    } catch (err) {
+      cb(null);
+    }
+  }
+
+  function makeThumbBlob(cb) {
+    var srcW = canvas.width;
+    var srcH = canvas.height;
+    var maxEdge = 280;
+    var scale = Math.min(1, maxEdge / Math.max(srcW, srcH));
+    var tw = Math.max(1, Math.round(srcW * scale));
+    var th = Math.max(1, Math.round(srcH * scale));
+    var tcan = document.createElement('canvas');
+    tcan.width = tw;
+    tcan.height = th;
+    var tctx = tcan.getContext('2d');
+    tctx.fillStyle = PAPER;
+    tctx.fillRect(0, 0, tw, th);
+    tctx.drawImage(canvas, 0, 0, tw, th);
+    canvasToBlob(tcan, cb);
+  }
+
+  function putRecord(rec, cb, errCb) {
+    if (useMem) {
+      memPics.unshift(rec);
+      cb();
+      return;
+    }
+    openDb(function (db) {
+      var tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(rec);
+      tx.oncomplete = function () { cb(); };
+      tx.onerror = function () { if (errCb) errCb(tx.error); };
+    }, errCb);
+  }
+
+  function listRecords(cb, errCb) {
+    if (useMem) {
+      cb(memPics.slice(0));
+      return;
+    }
+    openDb(function (db) {
+      var tx = db.transaction(STORE, 'readonly');
+      var store = tx.objectStore(STORE);
+      var rows = [];
+      var req = store.openCursor();
+      req.onsuccess = function () {
+        var cursor = req.result;
+        if (cursor) {
+          rows.push(cursor.value);
+          cursor.continue();
+        } else {
+          rows.sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+          cb(rows);
+        }
+      };
+      req.onerror = function () { if (errCb) errCb(req.error); };
+    }, function (err) {
+      useMem = true;
+      cb(memPics.slice(0));
+    });
+  }
+
+  function getRecord(id, cb, errCb) {
+    if (useMem) {
+      var i;
+      for (i = 0; i < memPics.length; i++) {
+        if (memPics[i].id === id) { cb(memPics[i]); return; }
+      }
+      cb(null);
+      return;
+    }
+    openDb(function (db) {
+      var tx = db.transaction(STORE, 'readonly');
+      var req = tx.objectStore(STORE).get(id);
+      req.onsuccess = function () { cb(req.result || null); };
+      req.onerror = function () { if (errCb) errCb(req.error); };
+    }, errCb);
+  }
+
+  function deleteRecord(id, cb, errCb) {
+    if (useMem) {
+      memPics = memPics.filter(function (r) { return r.id !== id; });
+      cb();
+      return;
+    }
+    openDb(function (db) {
+      var tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = function () { cb(); };
+      tx.onerror = function () { if (errCb) errCb(tx.error); };
+    }, errCb);
+  }
+
+  function revokeUrls() {
+    var i;
+    for (i = 0; i < objectUrls.length; i++) {
+      try { URL.revokeObjectURL(objectUrls[i]); } catch (e) {}
+    }
+    objectUrls = [];
+  }
+
+  function urlForBuffer(buf, type) {
+    var blob = bufferToBlob(buf, type || 'image/png');
+    var url = URL.createObjectURL(blob);
+    objectUrls.push(url);
+    return url;
+  }
+
+  function updateGalleryBadge(count) {
+    galleryCount.textContent = String(count);
+    if (count > 0) {
+      galleryBtn.className = 'corner-btn has-pics';
+    } else {
+      galleryBtn.className = 'corner-btn';
+    }
+  }
+
+  function renderGallery(done) {
+    listRecords(function (rows) {
+      revokeUrls();
+      galleryGrid.innerHTML = '';
+      updateGalleryBadge(rows.length);
+      if (!rows.length) {
+        galleryEmpty.className = 'show';
+        if (done) done(rows);
+        return;
+      }
+      galleryEmpty.className = '';
+      var i;
+      for (i = 0; i < rows.length; i++) {
+        (function (rec) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gallery-thumb';
+          btn.setAttribute('data-id', rec.id);
+          btn.setAttribute('aria-label', 'Open saved picture');
+          var img = document.createElement('img');
+          img.alt = '';
+          img.src = urlForBuffer(rec.thumb || rec.image, rec.thumbType || rec.imageType || 'image/png');
+          btn.appendChild(img);
+          btn.addEventListener('click', function () { openViewer(rec.id); });
+          galleryGrid.appendChild(btn);
+        })(rows[i]);
+      }
+      if (done) done(rows);
+    }, function () {
+      updateGalleryBadge(0);
+      if (done) done([]);
+    });
+  }
+
+  function saveToGallery(cb) {
+    finishActive();
+    if (!strokes.length) {
+      if (cb) cb(new Error('empty'));
+      return;
+    }
+    blit();
+    canvasToBlob(canvas, function (fullBlob) {
+      if (!fullBlob) { if (cb) cb(new Error('blob')); return; }
+      makeThumbBlob(function (thumbBlob) {
+        blobToBuffer(fullBlob, function (fullBuf) {
+          blobToBuffer(thumbBlob || fullBlob, function (thumbBuf) {
+            var rec = {
+              id: 'p' + Date.now() + '-' + Math.floor(Math.random() * 1000000),
+              created: Date.now(),
+              image: fullBuf,
+              imageType: 'image/png',
+              thumb: thumbBuf,
+              thumbType: 'image/png'
+            };
+            function afterPut() {
+              newPage();
+              renderGallery(function () {
+                galleryBtn.className = 'corner-btn has-pics pulse';
+                setTimeout(function () {
+                  if (galleryCount.textContent !== '0') {
+                    galleryBtn.className = 'corner-btn has-pics';
+                  }
+                }, 700);
+                if (cb) cb(null, rec);
+              });
+            }
+            putRecord(rec, afterPut, function () {
+              useMem = true;
+              memPics.unshift(rec);
+              afterPut();
+            });
+          }, function (err) { if (cb) cb(err); });
+        }, function (err) { if (cb) cb(err); });
+      });
+    });
+  }
+
+  function openGallery() {
+    closeViewer();
+    closeConfirm();
+    backdropEl.className = 'open';
+    drawerEl.className = 'open';
+    drawerEl.setAttribute('aria-hidden', 'false');
+    renderGallery();
+  }
+
+  function closeGallery() {
+    backdropEl.className = '';
+    drawerEl.className = '';
+    drawerEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function openViewer(id) {
+    getRecord(id, function (rec) {
+      if (!rec) return;
+      viewingId = rec.id;
+      viewerImg.src = urlForBuffer(rec.image, rec.imageType || 'image/png');
+      viewerEl.className = 'open';
+      viewerEl.setAttribute('aria-hidden', 'false');
+    });
+  }
+
+  function closeViewer() {
+    viewingId = null;
+    viewerEl.className = '';
+    viewerEl.setAttribute('aria-hidden', 'true');
+    viewerImg.removeAttribute('src');
+  }
+
+  function openConfirm(id) {
+    pendingDeleteId = id;
+    confirmEl.className = 'open';
+    confirmEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeConfirm() {
+    pendingDeleteId = null;
+    confirmEl.className = '';
+    confirmEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function downloadBuffer(buf, type, filename) {
+    var blob = bufferToBlob(buf, type || 'image/png');
+    var href = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = filename || 'draw.png';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      try { URL.revokeObjectURL(href); } catch (e) {}
+    }, 1500);
+  }
+
+  galleryBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    openGallery();
+  });
+  galleryBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  document.getElementById('drawer-close').addEventListener('click', function (e) {
+    e.preventDefault();
+    closeGallery();
+  });
+  backdropEl.addEventListener('click', function () {
+    closeConfirm();
+    closeViewer();
+    closeGallery();
+  });
+  document.getElementById('viewer-close').addEventListener('click', function (e) {
+    e.preventDefault();
+    closeViewer();
+  });
+  document.getElementById('viewer-delete').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (viewingId) openConfirm(viewingId);
+  });
+  document.getElementById('viewer-download').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!viewingId) return;
+    getRecord(viewingId, function (rec) {
+      if (rec) downloadBuffer(rec.image, rec.imageType, 'draw.png');
+    });
+  });
+  document.getElementById('confirm-cancel').addEventListener('click', function (e) {
+    e.preventDefault();
+    closeConfirm();
+  });
+  document.getElementById('confirm-ok').addEventListener('click', function (e) {
+    e.preventDefault();
+    var id = pendingDeleteId;
+    closeConfirm();
+    if (!id) return;
+    deleteRecord(id, function () {
+      closeViewer();
+      renderGallery();
+    });
   });
 
   function onWinResize() {
@@ -927,18 +1822,30 @@
 
   fitApp();
   resizeCanvas();
+  updateDoneState();
+  renderGallery();
 
   if (navigator.serviceWorker && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   }
 
-  /* Used by the local tests. */
   window.__draw__ = {
     getStrokeCount: function () { return strokes.length; },
     getColor: function () { return color; },
     isErasing: function () { return erasing; },
-    getSize: function () { return size; }
+    getSize: function () { return size; },
+    getPaper: function () { return PAPER; },
+    isReviewing: function () { return reviewing; },
+    openReview: openReview,
+    closeReview: closeReview,
+    saveToGallery: saveToGallery,
+    openGallery: openGallery,
+    closeGallery: closeGallery,
+    listGallery: function (cb) { listRecords(cb, function () { cb([]); }); },
+    openViewer: openViewer,
+    closeViewer: closeViewer
   };
+
 })();
   </script>
 </body>
