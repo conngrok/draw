@@ -1,6 +1,6 @@
 # Draw
 
-A simple neon drawing page for little hands. Tap a colour, then draw on the black page.
+A simple drawing app for little hands. Pick Sparkly or Colouring, tap a colour, then draw.
 
 Address once published: **https://conngrok.github.io/draw/**
 
