@@ -3,27 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#17133F">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Draw">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="A simple drawing page for little hands."
-  >
+  <meta name="description" content="A simple drawing app for little hands.">
   <title>Draw</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2732x2048.png" media="(device-width: 1366px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2388x1668.png" media="(device-width: 1194px) and (device-height: 834px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2360x1640.png" media="(device-width: 1180px) and (device-height: 820px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-1668x2224.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2224x1668.png" media="(device-width: 1112px) and (device-height: 834px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-1620x2160.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2160x1620.png" media="(device-width: 1080px) and (device-height: 810px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2048x1536.png" media="(device-width: 1024px) and (device-height: 768px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/ipad-2266x1488.png" media="(device-width: 1133px) and (device-height: 744px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
   <style>
+    :root {
+      --font: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --bg: #0B0B12;
+      --bg-elev: #12121C;
+      --bg-panel: #0E0E16;
+      --bg-chip: #1A1C24;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #F3F3F8;
+      --ink-muted: #9A9AA8;
+      --ink-dark: #1C1C24;
+      --accent: #00E5FF;
+      --ready: #39FF14;
+      --danger: #FF2E55;
+      --paper-light: #FFFDF6;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 28px;
+      --radius-xl: 36px;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+      --ease: 180ms ease;
+    }
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-      background: #000000;
+      background: var(--bg);
       overflow: hidden;
       touch-action: none;
       overscroll-behavior: none;
@@ -32,7 +71,8 @@
       -webkit-touch-callout: none;
       -webkit-user-drag: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--font);
+      letter-spacing: -0.01em;
     }
     body {
       position: fixed;
@@ -89,16 +129,25 @@
       min-width: 72px;
       min-height: 72px;
       padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid var(--line-strong);
       border-radius: 50%;
-      background: rgba(16, 16, 22, 0.88);
-      color: #fff;
+      background: rgba(14, 14, 22, 0.90);
+      color: var(--ink);
       cursor: pointer;
       z-index: 3;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform var(--ease), box-shadow var(--ease), background var(--ease), opacity var(--ease);
+    }
+    .corner-btn:active { transform: scale(0.96); }
+    @supports ((-webkit-backdrop-filter: blur(16px)) or (backdrop-filter: blur(16px))) {
+      .corner-btn {
+        background: rgba(14, 14, 22, 0.72);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
     }
     .corner-btn:focus { outline: none; }
     .corner-btn:focus-visible {
@@ -144,7 +193,7 @@
     }
     #done.ready {
       background: #16301a;
-      border-color: #39FF14;
+      border-color: var(--ready);
       box-shadow: 0 0 16px 2px rgba(57, 255, 20, 0.5);
     }
 
@@ -179,7 +228,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.82) 70%, rgba(0,0,0,0));
+      background: linear-gradient(to top, rgba(11,11,18,0.96) 0%, rgba(11,11,18,0.78) 70%, rgba(11,11,18,0));
       padding: 20px 16px calc(18px + env(safe-area-inset-bottom, 0px));
       padding-left: calc(16px + env(safe-area-inset-left, 0px));
       padding-right: calc(16px + env(safe-area-inset-right, 0px));
@@ -199,7 +248,9 @@
       align-items: center;
       justify-content: center;
       -webkit-tap-highlight-color: transparent;
+      transition: transform var(--ease), box-shadow var(--ease);
     }
+    .review-btn:active { transform: scale(0.96); }
     #review-back {
       background: #1A1C24;
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
@@ -254,7 +305,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(8, 8, 14, 0.55);
       z-index: 8;
     }
     #backdrop.open { display: block; }
@@ -266,7 +317,7 @@
       left: 0;
       width: 400px;
       max-width: 88%;
-      background: #0b0b10;
+      background: var(--bg-panel);
       z-index: 9;
       -webkit-transform: translateX(-105%);
       transform: translateX(-105%);
@@ -289,8 +340,17 @@
     #drawer-head {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      padding: 10px 10px 6px;
+      justify-content: space-between;
+      padding: 14px 12px 10px 20px;
+      gap: 8px;
+    }
+    #drawer-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
     }
     #drawer-close {
       width: 56px;
@@ -299,42 +359,51 @@
       min-height: 56px;
       border: 0;
       border-radius: 50%;
-      background: #1A1C24;
-      color: #fff;
+      background: var(--bg-chip);
+      color: var(--ink);
       cursor: pointer;
+      flex: 0 0 auto;
     }
     #gallery-grid {
-      display: block;
-      padding: 8px 10px 20px;
-      font-size: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 4px 16px 28px;
     }
     .gallery-thumb {
-      display: inline-block;
-      width: 31%;
-      margin: 1%;
-      vertical-align: top;
+      display: block;
+      width: auto;
+      margin: 0;
       position: relative;
       padding: 0;
       border: 0;
-      background: #15151c;
-      border-radius: 12px;
+      aspect-ratio: 1;
+      background: var(--bg-elev);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 0 0 1px var(--line);
       overflow: hidden;
       cursor: pointer;
       font-size: 12px;
+      transition: transform var(--ease), box-shadow var(--ease);
     }
+    .gallery-thumb:active { transform: scale(0.97); }
     .gallery-thumb img {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
-      height: auto;
-      vertical-align: top;
+      height: 100%;
       object-fit: contain;
+      padding: 6px;
+      box-sizing: border-box;
     }
     #gallery-empty {
       display: none;
-      color: #6a6a75;
+      color: var(--ink-muted);
       text-align: center;
-      font-size: 16px;
-      padding: 40px 16px;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 48px 20px;
     }
     #gallery-empty.show { display: block; }
 
@@ -343,7 +412,7 @@
       position: fixed;
       inset: 0;
       z-index: 12;
-      background: #000;
+      background: var(--bg);
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -376,8 +445,8 @@
       min-height: 56px;
       border: 0;
       border-radius: 50%;
-      background: rgba(26,28,36,0.9);
-      color: #fff;
+      background: var(--bg-chip);
+      color: var(--ink);
       cursor: pointer;
       z-index: 1;
     }
@@ -390,8 +459,8 @@
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: #1A1C24;
-      color: #fff;
+      background: var(--bg-chip);
+      color: var(--ink);
       cursor: pointer;
     }
     #viewer-delete {
@@ -421,10 +490,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #14141c;
-      border-radius: 24px;
+      background: var(--bg-elev);
+      border-radius: var(--radius-lg);
       padding: 28px 24px;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 1px var(--line), var(--shadow);
     }
     .confirm-btn {
       width: 88px;
@@ -438,8 +507,8 @@
       cursor: pointer;
     }
     #confirm-cancel {
-      background: #1A1C24;
-      color: #fff;
+      background: var(--bg-chip);
+      color: var(--ink);
     }
     #confirm-ok {
       background: #3a1218;
@@ -463,7 +532,7 @@
     #palette {
       display: flex;
       flex-shrink: 0;
-      background: #07070A;
+      background: var(--bg-panel);
       box-sizing: border-box;
       touch-action: manipulation;
     }
@@ -492,15 +561,6 @@
     .swatch {
       box-shadow: 0 0 12px 1px rgba(255, 255, 255, 0.12);
     }
-    .swatch[data-color="#FFFFFF"] {
-      box-shadow: inset 0 0 0 1px #8a8a8a, 0 0 12px 1px rgba(255, 255, 255, 0.35);
-    }
-    .swatch.selected, .tool.selected {
-      box-shadow: 0 0 0 2px #07070A, 0 0 0 5px #FFFFFF, 0 0 18px 4px rgba(255, 255, 255, 0.75);
-    }
-    .swatch[data-color="#FFFFFF"].selected {
-      box-shadow: inset 0 0 0 1px #8a8a8a, 0 0 0 2px #07070A, 0 0 0 5px #FFFFFF, 0 0 18px 4px rgba(255, 255, 255, 0.85);
-    }
     .swatch.random {
       background: #111;
       overflow: hidden;
@@ -511,19 +571,17 @@
       display: block;
       pointer-events: none;
     }
-    .swatch.random.selected {
-      box-shadow: 0 0 0 2px #07070A, 0 0 0 5px #FFFFFF, 0 0 16px 4px #FF2E55, 0 0 28px 6px #00C8FF;
+    .swatch, .tool {
+      transition: transform var(--ease), box-shadow var(--ease);
     }
+    .swatch:active, .tool:active { transform: scale(0.94); }
     .tool {
-      background: #1A1C24;
+      background: var(--bg-chip);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f4f4f6;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-    .tool.selected {
-      box-shadow: 0 0 0 2px #07070A, 0 0 0 5px #00E5FF, 0 0 18px 4px rgba(0, 229, 255, 0.8);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--line);
     }
     .tool svg {
       display: block;
@@ -566,15 +624,6 @@
 
     /* Pencil / colouring page: paper-coloured stage, adjusted chrome. */
     #app.pencil #stage { background: #FFFDF6; }
-    #app.pencil .swatch[data-slot="5"] {
-      box-shadow: inset 0 0 0 2px #8a8a94, 0 0 12px 1px rgba(255, 255, 255, 0.12);
-    }
-    #app.pencil .swatch[data-slot="5"].selected {
-      box-shadow: inset 0 0 0 2px #8a8a94, 0 0 0 2px #07070A, 0 0 0 5px #FFFFFF, 0 0 18px 4px rgba(255, 255, 255, 0.85);
-    }
-    #app.pencil .swatch.selected {
-      box-shadow: 0 0 0 2px #07070A, 0 0 0 5px #FFFFFF, 0 0 18px 4px rgba(255, 255, 255, 0.75);
-    }
     #app.pencil #review-bar {
       background: linear-gradient(to top, rgba(255,253,246,0.96) 0%, rgba(255,253,246,0.86) 70%, rgba(255,253,246,0));
     }
@@ -597,29 +646,56 @@
       display: none !important;
     }
 
-    /* ---- Home: two big choices --------------------------------------- */
+    /* ---- Home: wordmark + two big choices -------------------------------- */
     #home {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: #07070C;
+      background:
+        radial-gradient(ellipse at 50% 0%, #16162a 0%, transparent 55%),
+        var(--bg);
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));
+      gap: 28px;
+      padding: calc(22px + env(safe-area-inset-top, 0px)) calc(22px + env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) calc(22px + env(safe-area-inset-left, 0px));
       box-sizing: border-box;
       touch-action: manipulation;
     }
     body.at-home #home { display: flex; }
     body.at-home #app { visibility: hidden; pointer-events: none; }
+    #home-brand {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    #home-brand .home-mark {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      display: block;
+    }
+    #home-brand .home-mark svg { width: 100%; height: 100%; display: block; }
+    #home-brand h1 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
     #home-choices {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       width: 100%;
+      flex: 0 1 auto;
+      max-width: 1080px;
+      max-height: min(680px, 72vh);
+      min-height: 180px;
       height: 100%;
-      max-width: 1180px;
-      max-height: 760px;
       align-items: stretch;
       justify-content: center;
     }
@@ -628,25 +704,27 @@
       min-width: 0;
       min-height: 180px;
       border: 0;
-      border-radius: 36px;
+      border-radius: var(--radius-xl);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 22px 18px 20px;
+      gap: 16px;
+      padding: 24px 20px 22px;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
       box-sizing: border-box;
+      transition: transform var(--ease), box-shadow var(--ease);
     }
+    #home-choices > button:active { transform: scale(0.985); }
     #home-sparkly {
-      background: radial-gradient(ellipse at 50% 40%, #1a1028 0%, #07070C 70%);
-      box-shadow: 0 0 0 3px #1c1630, 0 0 48px rgba(0, 200, 255, 0.28), 0 0 90px rgba(255, 79, 216, 0.16);
+      background: radial-gradient(ellipse at 50% 36%, #1A1430 0%, #0C0C16 68%);
+      box-shadow: 0 0 0 1px rgba(0, 200, 255, 0.22), var(--shadow);
     }
     #home-colouring {
-      background: #FFFDF6;
-      box-shadow: 0 0 0 3px #E7E0D2, 0 18px 40px rgba(0,0,0,0.35);
+      background: var(--paper-light);
+      box-shadow: 0 0 0 1px #E4DDD0, var(--shadow);
     }
     .home-art {
       width: min(78%, 340px);
@@ -657,18 +735,17 @@
     .home-art svg { width: 100%; height: 100%; display: block; }
     .home-word {
       flex: 0 0 auto;
-      font-weight: 800;
-      letter-spacing: 0.03em;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       line-height: 1;
     }
     #home-sparkly .home-word {
-      font-size: clamp(28px, 6.2vw, 56px);
+      font-size: clamp(28px, 5.6vw, 48px);
       color: #ffffff;
-      text-shadow: 0 0 10px #00C8FF, 0 0 24px #FF4FD8, 0 0 4px #fff;
     }
     #home-colouring .home-word {
-      font-size: clamp(28px, 6.2vw, 56px);
-      color: #2A2A33;
+      font-size: clamp(28px, 5.6vw, 48px);
+      color: var(--ink-dark);
     }
     @media (orientation: portrait) {
       #home-choices { flex-direction: column; }
@@ -677,8 +754,9 @@
       #home-choices { flex-direction: row; }
     }
     @media (max-height: 420px) {
-      #home { padding: 10px 12px; }
-      #home-choices { gap: 12px; }
+      #home { padding: 8px 12px; gap: 8px; }
+      #home-brand { transform: scale(0.86); }
+      #home-choices { gap: 12px; max-height: none; min-height: 0; }
       #home-choices > button { padding: 10px 12px; min-height: 140px; border-radius: 24px; gap: 8px; }
       .home-word { font-size: 28px !important; }
     }
@@ -693,7 +771,7 @@
         justify-content: center;
         align-items: center;
         gap: 10px;
-        padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 12px;
         width: 100%;
       }
       #nav, #colors, #tools {
@@ -716,7 +794,7 @@
         justify-content: center;
         align-items: center;
         gap: 8px;
-        padding: 4px 8px 4px calc(8px + env(safe-area-inset-left, 0px));
+        padding: 12px 10px;
         height: 100%;
       }
       #colors {
@@ -744,14 +822,14 @@
 
     /* Short landscape (phones on their side): keep the left strip,
        put tools in a third column so 64px buttons still fit. */
-    @media (orientation: landscape) and (max-height: 520px) {
+    @media (orientation: landscape) and (max-height: 560px) {
       #palette {
         flex-direction: row;
         flex-wrap: nowrap;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        padding: 6px 8px 6px calc(8px + env(safe-area-inset-left, 0px));
+        padding: 10px;
       }
       #colors {
         width: 136px;
@@ -832,7 +910,7 @@
       top: 0;
       bottom: 0;
       z-index: 11;
-      background: #0b0b10;
+      background: var(--bg);
       flex-direction: column;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -847,7 +925,16 @@
       flex: 0 0 auto;
       display: flex;
       align-items: center;
-      padding: 10px 12px 8px;
+      justify-content: space-between;
+      padding: 10px 12px 8px 20px;
+    }
+    #tmpl-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
     }
     #tmpl-close {
       width: 56px;
@@ -856,8 +943,8 @@
       min-height: 56px;
       border: 0;
       border-radius: 50%;
-      background: #1A1C24;
-      color: #fff;
+      background: var(--bg-chip);
+      color: var(--ink);
       cursor: pointer;
       margin-left: auto;
     }
@@ -874,9 +961,10 @@
       margin: 0;
       padding: 0 16px;
       border: 2px solid #3a3a48;
-      border-radius: 16px;
-      background: #1A1C24;
-      color: #fff;
+      border-radius: var(--radius-md);
+      background: var(--bg-chip);
+      color: var(--ink);
+      font-family: var(--font);
       font-size: 22px;
       line-height: 52px;
       outline: none;
@@ -917,25 +1005,30 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       touch-action: pan-y;
-      padding: 4px 8px 24px;
-      font-size: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 8px 16px 24px;
+      align-content: start;
     }
     .tmpl-card {
-      display: inline-block;
-      width: 23%;
-      margin: 1%;
+      display: block;
+      width: auto;
+      margin: 0;
       vertical-align: top;
-      padding: 8px 6px 6px;
+      padding: 10px 8px 8px;
       border: 2px solid transparent;
-      border-radius: 16px;
-      background: #15151c;
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
       color: #dce7f0;
       cursor: pointer;
       text-align: center;
       font-size: 13px;
       line-height: 1.2;
       -webkit-tap-highlight-color: transparent;
+      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
     }
+    .tmpl-card:active { transform: scale(0.97); }
     .tmpl-card svg {
       display: block;
       width: 100%;
@@ -944,9 +1037,10 @@
     }
     .tmpl-card .tmpl-name {
       display: block;
-      margin-top: 4px;
+      margin-top: 6px;
       font-size: 13px;
-      color: #c5d0da;
+      font-weight: 600;
+      color: var(--ink-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -957,10 +1051,10 @@
       background: #152028;
     }
     @media (max-width: 700px) {
-      .tmpl-card { width: 31%; }
+      #tmpl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 420px) {
-      .tmpl-card { width: 31%; }
+      #tmpl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .tmpl-card .tmpl-name { font-size: 12px; }
       #tmpl-query { font-size: 20px; height: 52px; min-height: 52px; }
     }
@@ -971,47 +1065,457 @@
       .tmpl-card svg { max-height: 72px; }
     }
 
+
+    /* ===================== v10 premium look ===================== */
+    @font-face {
+      font-family: "Fredoka";
+      src: url("fonts/fredoka-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --font: "Fredoka", ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --bg: #17133F;
+      --bg-deep: #0F0B33;
+      --panel: #1B1650;
+      --ink: #FFFFFF;
+      --ink-muted: #B9B4E6;
+      --ink-dark: #2B2457;
+      --pink: #FF4FD8;
+      --violet: #7B5CFF;
+      --sky: #38BDF8;
+      --mint: #2EE59D;
+      --sun: #FFD23F;
+      --coral: #FF4F6D;
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
+      --btn-violet: linear-gradient(160deg, #5A4EE0 0%, #34299A 100%);
+      --btn-green: linear-gradient(160deg, #6BFF8B 0%, #14B85A 100%);
+      --btn-red: linear-gradient(160deg, #FF7A95 0%, #E0244A 100%);
+    }
+    html, body { background: var(--bg-deep); letter-spacing: 0; }
+    body {
+      background:
+        radial-gradient(900px 620px at 6% 0%, rgba(255, 79, 216, .22), transparent 60%),
+        radial-gradient(800px 620px at 100% 100%, rgba(56, 189, 248, .20), transparent 60%),
+        linear-gradient(165deg, #251C70 0%, #17133F 55%, #0F0B33 100%);
+    }
+    button { font-family: var(--font); }
+
+    /* ---- frame: floating canvas card + floating toolbar ---- */
+    #app {
+      box-sizing: border-box;
+      gap: 12px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+    }
+    body:not(.at-home) #app { animation: appIn .35s ease-out backwards; }
+    @keyframes appIn { from { opacity: 0; } to { opacity: 1; } }
+    #stage {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(5, 3, 30, .55), 0 0 0 2px rgba(255, 255, 255, .12);
+    }
+    #app.pencil #stage { box-shadow: 0 22px 50px rgba(5, 3, 30, .5), 0 0 0 3px rgba(255, 255, 255, .55); }
+    #palette {
+      background: linear-gradient(180deg, rgba(74, 62, 190, .50) 0%, rgba(30, 24, 92, .94) 100%);
+      border-radius: 32px;
+      box-shadow: 0 18px 40px rgba(5, 3, 30, .5), inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 0 0 1px rgba(255, 255, 255, .10);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    #colors, #tools {
+      padding: 8px;
+      background: rgba(10, 6, 44, .38);
+      border-radius: 26px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(255, 255, 255, .07);
+    }
+    @media (orientation: portrait) {
+      #colors { max-width: calc(4 * 64px + 3 * 10px); }
+    }
+
+    /* ---- swatches and tools ---- */
+    .swatch, .tool {
+      transition: transform .25s var(--bounce), box-shadow .2s ease;
+    }
+    .swatch:active, .tool:active { transform: scale(.92); }
+    .swatch {
+      box-shadow: inset 0 -6px 9px rgba(0, 0, 0, .22), inset 0 2px 3px rgba(255, 255, 255, .45), 0 4px 10px rgba(0, 0, 0, .35);
+    }
+    .swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, .62) 0, rgba(255, 255, 255, 0) 40%);
+      pointer-events: none;
+    }
+    .swatch.random { background: #111; }
+    .swatch.selected, .swatch.random.selected {
+      transform: scale(1.07);
+      box-shadow: 0 0 0 3px #1B1650, 0 0 0 6px #FFFFFF, 0 8px 18px rgba(0, 0, 0, .45);
+    }
+    #app.pencil .swatch[data-slot="5"] {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45), inset 0 -6px 9px rgba(0, 0, 0, .3), 0 4px 10px rgba(0, 0, 0, .35);
+    }
+    #app.pencil .swatch[data-slot="5"].selected {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45), 0 0 0 3px #1B1650, 0 0 0 6px #FFFFFF, 0 8px 18px rgba(0, 0, 0, .45);
+    }
+    .tool {
+      background: var(--btn-violet);
+      color: #fff;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, .28), inset 0 -4px 8px rgba(0, 0, 0, .22), 0 5px 12px rgba(0, 0, 0, .35);
+    }
+    .tool.selected {
+      background: linear-gradient(160deg, #7C6BFF 0%, #4B3BD6 100%);
+      transform: scale(1.07);
+      box-shadow: 0 0 0 3px #1B1650, 0 0 0 6px #FFFFFF, 0 8px 18px rgba(0, 0, 0, .45);
+    }
+    #home-btn { background: linear-gradient(160deg, #FFA24D 0%, #F0475F 100%); }
+    .tool.size svg { width: 40px; height: 40px; }
+    .tool svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
+
+    /* ---- corner buttons: equal 72px glass discs ---- */
+    .corner-btn {
+      border: 1.5px solid rgba(255, 255, 255, .30);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .04) 100%),
+        rgba(34, 27, 104, .86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 22px rgba(5, 3, 30, .42), inset 0 1px 0 rgba(255, 255, 255, .38);
+      transition: transform .25s var(--bounce), box-shadow .2s ease, background .2s ease, opacity .2s ease;
+    }
+    .corner-btn svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+    #gallery { top: 12px; left: 12px; }
+    #done { top: 12px; right: 12px; }
+    #templates { top: 96px; left: 12px; }
+    #tmpl-clear { top: 96px; left: 96px; }
+    #gallery.has-pics { box-shadow: 0 0 0 4px rgba(46, 229, 157, .35), 0 10px 22px rgba(5, 3, 30, .42), inset 0 1px 0 rgba(255, 255, 255, .38); }
+    #gallery.pulse { animation: galPop .7s var(--bounce); }
+    @keyframes galPop {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 229, 157, .9); }
+      35% { transform: scale(1.32); }
+      100% { transform: scale(1); box-shadow: 0 0 0 16px rgba(46, 229, 157, 0); }
+    }
+    #gallery-count {
+      top: -6px; right: -6px;
+      min-width: 26px; height: 26px; line-height: 26px;
+      border-radius: 13px;
+      background: var(--btn-green);
+      color: #fff;
+      font-weight: 600; font-size: 15px;
+      box-shadow: 0 0 0 3px #1B1650, 0 4px 8px rgba(0, 0, 0, .35);
+    }
+    #templates.active { border-color: #fff; background: linear-gradient(160deg, #7C6BFF 0%, #4B3BD6 100%); box-shadow: 0 0 0 4px rgba(124, 107, 255, .4), 0 10px 22px rgba(5, 3, 30, .42); }
+    #done:disabled { opacity: .55; }
+    #done.ready {
+      background: var(--btn-green);
+      border-color: #fff;
+      animation: readyPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes readyPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(57, 255, 20, .20), 0 12px 26px rgba(20, 184, 90, .55); }
+      50% { box-shadow: 0 0 0 11px rgba(57, 255, 20, .05), 0 12px 30px rgba(20, 184, 90, .7); }
+    }
+
+    /* ---- save / delete step ---- */
+    #review-bar {
+      padding: 20px 16px 24px;
+      background: linear-gradient(to top, rgba(15, 11, 51, .94) 0%, rgba(15, 11, 51, .62) 62%, rgba(15, 11, 51, 0) 100%);
+    }
+    #app.pencil #review-bar { background: linear-gradient(to top, rgba(255, 253, 246, .97) 0%, rgba(255, 253, 246, .80) 62%, rgba(255, 253, 246, 0) 100%); }
+    .review-btn { transition: transform .25s var(--bounce), box-shadow .2s ease; box-shadow: 0 10px 24px rgba(5, 3, 30, .4), inset 0 2px 0 rgba(255, 255, 255, .35); }
+    .review-btn:active { transform: scale(.92); }
+    #review-back { background: var(--btn-violet); box-shadow: 0 0 0 3px rgba(255, 255, 255, .8), 0 10px 24px rgba(5, 3, 30, .4); color: #fff; }
+    #review-save { background: var(--btn-green); box-shadow: 0 0 0 4px #fff, 0 0 0 9px rgba(46, 229, 157, .30), 0 12px 28px rgba(20, 184, 90, .55); }
+    #review-delete { background: var(--btn-red); box-shadow: 0 0 0 4px #fff, 0 12px 28px rgba(224, 36, 74, .5); }
+    #review-delete.holding .ring circle { stroke: #FFE27A; }
+
+    /* ---- gallery drawer ---- */
+    #backdrop { background: rgba(10, 6, 44, .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    #drawer {
+      background: linear-gradient(180deg, #2A2288 0%, #1A1450 45%, #120E3A 100%);
+      border-radius: 0 34px 34px 0;
+      box-shadow: 18px 0 50px rgba(5, 3, 30, .6), inset -1px 0 0 rgba(255, 255, 255, .12);
+    }
+    #drawer-head { padding: 20px 14px 14px 22px; }
+    #drawer-title { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 600; letter-spacing: -.01em; }
+    #drawer-title svg { width: 34px; height: 46px; flex: 0 0 auto; transform: rotate(-8deg); }
+    #drawer-close { background: var(--btn-violet); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 14px rgba(0, 0, 0, .35); }
+    #gallery-grid { gap: 16px; padding: 6px 20px 32px; }
+    .gallery-thumb {
+      background: #F1EEFF;
+      border-radius: 22px;
+      box-shadow: 0 12px 24px rgba(5, 3, 30, .5), 0 0 0 3px #fff;
+      transition: transform .25s var(--bounce);
+    }
+    .gallery-thumb:nth-child(odd) { transform: rotate(-1.2deg); }
+    .gallery-thumb:nth-child(even) { transform: rotate(1.2deg); }
+    .gallery-thumb:active { transform: scale(.95); }
+    .gallery-thumb img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); padding: 0; border-radius: 14px; }
+    #gallery-empty { padding: 36px 20px; }
+    #gallery-empty svg { width: 210px; height: auto; display: block; margin: 0 auto 6px; }
+    #gallery-empty .ge-title { margin: 6px 0 4px; font-size: 24px; font-weight: 600; color: #fff; }
+    #gallery-empty .ge-sub { margin: 0 auto; max-width: 260px; font-size: 17px; line-height: 1.35; color: var(--ink-muted); font-weight: 400; }
+
+    /* ---- big picture viewer ---- */
+    #viewer {
+      background:
+        radial-gradient(800px 500px at 15% 0%, rgba(255, 79, 216, .20), transparent 60%),
+        linear-gradient(165deg, #2A2288 0%, #17133F 60%, #0F0B33 100%);
+    }
+    #viewer-img {
+      max-width: calc(100% - 48px);
+      max-height: calc(100% - 250px);
+      border-radius: 26px;
+      box-shadow: 0 0 0 7px #fff, 0 26px 60px rgba(0, 0, 0, .6);
+    }
+    #viewer-bar { background: none; }
+    #viewer-close { width: 60px; height: 60px; background: var(--btn-violet); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 14px rgba(0, 0, 0, .35); }
+    .viewer-btn { background: var(--btn-violet); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 8px 18px rgba(0, 0, 0, .4); transition: transform .25s var(--bounce); }
+    .viewer-btn:active { transform: scale(.92); }
+    #viewer-delete { background: var(--btn-red); box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(224, 36, 74, .45); }
+    #viewer-download { opacity: 1; background: var(--btn-violet); width: 60px; height: 60px; min-width: 60px; min-height: 60px; }
+
+    /* ---- delete confirmation ---- */
+    #confirm { background: rgba(10, 6, 44, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    #confirm-box {
+      background: linear-gradient(180deg, #342BA3 0%, #1E185C 100%);
+      border-radius: 38px;
+      padding: 32px 30px;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, .25), 0 30px 70px rgba(0, 0, 0, .6);
+    }
+    .confirm-btn { transition: transform .25s var(--bounce); }
+    .confirm-btn:active { transform: scale(.92); }
+    #confirm-cancel { background: var(--btn-violet); box-shadow: 0 0 0 3px rgba(255, 255, 255, .8), 0 10px 22px rgba(0, 0, 0, .4); }
+    #confirm-ok { background: var(--btn-red); box-shadow: 0 0 0 4px #fff, 0 10px 24px rgba(224, 36, 74, .5); }
+
+    /* ---- stencil picker ---- */
+    #tmpl-panel { background: radial-gradient(900px 600px at 8% 0%, rgba(255, 79, 216, .22), transparent 60%), linear-gradient(165deg, #251C70 0%, #17133F 55%, #0F0B33 100%); }
+    #tmpl-head { padding: 14px 16px 10px 24px; }
+    #tmpl-title { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 32px; font-weight: 600; color: #fff; line-height: 1; }
+    #tmpl-title .tt-ico { display: inline-flex; width: 52px; height: 52px; border-radius: 16px; background: var(--btn-violet); align-items: center; justify-content: center; box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 6px 14px rgba(0,0,0,.3); }
+    #tmpl-close { background: var(--btn-violet); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 14px rgba(0, 0, 0, .35); }
+    #tmpl-search-row { padding: 2px 16px 14px; }
+    #tmpl-query {
+      background: rgba(255, 255, 255, .10);
+      border: 2px solid rgba(255, 255, 255, .22);
+      border-radius: 22px;
+      color: #fff;
+      padding: 0 20px;
+    }
+    #tmpl-query::placeholder { color: rgba(255, 255, 255, .5); }
+    #tmpl-query:focus { border-color: var(--sun); box-shadow: 0 0 0 4px rgba(255, 210, 63, .25); }
+    #tmpl-go { background: var(--btn-green); box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(20, 184, 90, .5); color: #fff; }
+    #tmpl-try { color: #fff; font-weight: 600; }
+    #tmpl-grid { gap: 16px; padding: 6px 18px 30px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    @media (max-width: 1000px) { #tmpl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { #tmpl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tmpl-card {
+      border: 0;
+      border-radius: 26px;
+      padding: 14px 10px 12px;
+      background: #FFE3EA;
+      box-shadow: 0 10px 20px rgba(5, 3, 30, .4), 0 0 0 3px #fff;
+      transition: transform .25s var(--bounce), box-shadow .2s ease;
+    }
+    .tmpl-card:nth-child(6n+1) { background: #FFD9E3; }
+    .tmpl-card:nth-child(6n+2) { background: #FFEBB8; }
+    .tmpl-card:nth-child(6n+3) { background: #CFF5E4; }
+    .tmpl-card:nth-child(6n+4) { background: #CDE8FF; }
+    .tmpl-card:nth-child(6n+5) { background: #E4DAFF; }
+    .tmpl-card:nth-child(6n+6) { background: #FFDCC8; }
+    .tmpl-card:active { transform: scale(.94); }
+    .tmpl-card svg { max-height: 150px; }
+    .tmpl-card svg path { stroke: #3B3470; stroke-width: 7; }
+    .tmpl-card .tmpl-name { margin-top: 8px; font-size: 18px; font-weight: 600; color: #3B3470; }
+    .tmpl-card.hit { box-shadow: 0 0 0 5px var(--sun), 0 12px 24px rgba(5, 3, 30, .45); }
+
+    /* ---- home screen ---- */
+    #home {
+      background:
+        radial-gradient(900px 640px at 10% 0%, rgba(255, 79, 216, .34), transparent 62%),
+        radial-gradient(900px 700px at 100% 100%, rgba(56, 189, 248, .30), transparent 62%),
+        radial-gradient(700px 500px at 60% 40%, rgba(123, 92, 255, .30), transparent 70%),
+        linear-gradient(165deg, #2B1F85 0%, #1A1450 55%, #0F0B33 100%);
+      --mh: clamp(84px, 15vmin, 170px);
+      gap: clamp(14px, 3vmin, 30px);
+      padding: calc(30px + env(safe-area-inset-top, 0px)) calc(34px + env(safe-area-inset-right, 0px)) calc(34px + env(safe-area-inset-bottom, 0px)) calc(34px + env(safe-area-inset-left, 0px));
+    }
+    #home-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #home-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #home-brand, #home-choices { position: relative; z-index: 1; }
+    #home-brand { align-items: flex-end; gap: 16px; transform: none; }
+    #home-brand .home-mascot { height: var(--mh); width: calc(var(--mh) * .75); flex: 0 0 auto; display: block; transform-origin: 50% 100%; animation: wiggle 3.8s ease-in-out infinite; }
+    #home-brand .home-mascot svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 8px 10px rgba(5, 3, 30, .4)); }
+    #home-brand h1.home-logo { margin: 0 0 calc(var(--mh) * .05); width: calc(var(--mh) * 2.5); height: auto; }
+    #home-brand h1.home-logo svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 6px 10px rgba(5, 3, 30, .35)); }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(4deg) translateY(-4px); } }
+    #home-choices { gap: 30px; max-width: 1100px; max-height: min(640px, 100%); min-height: 0; flex: 1 1 auto; height: auto; }
+    @media (orientation: portrait) { #home-choices { max-height: min(900px, 100%); } }
+    #home-choices > button {
+      position: relative;
+      overflow: hidden;
+      border-radius: 44px;
+      gap: 18px;
+      padding: 26px 22px 28px;
+      transition: transform .35s var(--bounce), box-shadow .25s ease;
+    }
+    #home-choices > button:active { transform: scale(.955); }
+    body.at-home #home-choices > button { animation: cardIn .6s var(--bounce) backwards; }
+    body.at-home #home-colouring { animation-delay: .1s; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(26px) scale(.94); } to { opacity: 1; transform: none; } }
+    #home-choices > button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, 0) 38%);
+      pointer-events: none;
+    }
+    #home-sparkly {
+      background:
+        radial-gradient(circle at 16% 14%, #fff 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 86% 20%, #fff 0 1.3px, transparent 2.3px),
+        radial-gradient(circle at 72% 78%, #fff 0 1.6px, transparent 2.6px),
+        radial-gradient(circle at 26% 74%, #fff 0 1.3px, transparent 2.3px),
+        radial-gradient(circle at 92% 62%, #9BE7FF 0 1.4px, transparent 2.4px),
+        radial-gradient(ellipse at 50% 32%, #4630B8 0%, #26196F 48%, #130D40 100%);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, .22), 0 0 0 7px rgba(123, 92, 255, .30), 0 30px 54px rgba(5, 3, 30, .6), 0 0 80px rgba(123, 92, 255, .40);
+    }
+    #home-colouring {
+      background:
+        radial-gradient(rgba(120, 80, 0, .07) 1.3px, transparent 1.9px) 0 0 / 24px 24px,
+        linear-gradient(170deg, #FFFFFF 0%, #FFF3D6 100%);
+      box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(255, 178, 32, .45), 0 30px 54px rgba(5, 3, 30, .55), 0 0 80px rgba(255, 178, 32, .28);
+    }
+    .home-art { width: min(92%, 440px); max-height: 68%; position: relative; z-index: 1; }
+    .home-art svg { overflow: visible; animation: floaty 5.2s ease-in-out infinite alternate; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .28)); }
+    #home-colouring .home-art svg { animation-delay: -2.4s; }
+    @keyframes floaty { from { transform: translateY(0) rotate(-.6deg); } to { transform: translateY(-9px) rotate(.8deg); } }
+    .tw { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; }
+    .tw2 { animation-delay: .7s; } .tw3 { animation-delay: 1.4s; } .tw4 { animation-delay: 2.1s; }
+    @keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.12); } }
+    .home-word {
+      position: relative;
+      z-index: 1;
+      font-weight: 600;
+      letter-spacing: 0;
+      padding: .3em .95em .34em;
+      border-radius: 999px;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, .38), 0 10px 20px rgba(0, 0, 0, .3);
+    }
+    #home-sparkly .home-word { font-size: clamp(30px, 5vw, 46px); color: #fff; background: linear-gradient(135deg, #FF4FD8 0%, #7B5CFF 100%); text-shadow: 0 2px 0 rgba(60, 20, 120, .5); }
+    #home-colouring .home-word { font-size: clamp(30px, 5vw, 46px); color: #fff; background: linear-gradient(135deg, #FFB020 0%, #FF5C3A 100%); text-shadow: 0 2px 0 rgba(150, 50, 0, .45); }
+    @media (max-height: 420px) {
+      #home { gap: 6px; --mh: 56px; padding: 10px 18px 14px; }
+      #home-choices { gap: 12px; }
+      #home-choices > button { border-radius: 28px; gap: 6px; padding: 8px 10px 10px; }
+      .home-word { font-size: 24px !important; padding: .22em .8em .26em; }
+    }
+
+    /* ---- gentle motion only when allowed ---- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body class="at-home">
-  <h1 class="sr-only">Draw</h1>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="crBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7A8C"/><stop offset=".5" stop-color="#FF3D5E"/><stop offset="1" stop-color="#D4224A"/></linearGradient>
+<linearGradient id="crLabel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFBEF"/><stop offset="1" stop-color="#FFE9BD"/></linearGradient>
+<linearGradient id="crTip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8D9B"/><stop offset=".55" stop-color="#FF4A68"/><stop offset="1" stop-color="#DD2A50"/></linearGradient>
+<symbol id="cray" viewBox="0 0 120 160">
+<ellipse cx="60" cy="153" rx="36" ry="5.5" fill="#000" opacity=".28"/>
+<ellipse cx="46" cy="147" rx="11" ry="7.5" fill="#B81A3E"/>
+<ellipse cx="74" cy="147" rx="11" ry="7.5" fill="#B81A3E"/>
+<g class="cray-arm-l"><path d="M35 94C23 90 16 80 15 67" stroke="#FF3D5E" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="15" cy="64" r="7" fill="#FF7A8C"/></g>
+<path d="M85 98C97 102 104 110 106 121" stroke="#E02F52" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="106" cy="123" r="7" fill="#FF6479"/>
+<path d="M34 52C34 38 44 24 55 12Q60 6 65 12C76 24 86 38 86 52V128A15 15 0 0 1 71 143H49A15 15 0 0 1 34 128Z" fill="url(#crBody)"/>
+<path d="M34 52C34 38 44 24 55 12Q60 6 65 12C76 24 86 38 86 52Z" fill="url(#crTip)"/>
+<path d="M49 44Q53 30 57 21" stroke="#fff" stroke-opacity=".42" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+<rect x="34" y="72" width="52" height="46" fill="url(#crLabel)"/>
+<rect x="34" y="72" width="52" height="7" fill="#E02B4D"/>
+<rect x="34" y="111" width="52" height="7" fill="#E02B4D"/>
+<rect x="40" y="56" width="5" height="12" rx="2.5" fill="#fff" opacity=".32"/>
+<rect x="40" y="122" width="5" height="16" rx="2.5" fill="#fff" opacity=".28"/>
+<ellipse cx="50" cy="94" rx="4.8" ry="6.2" fill="#2A1B3D"/>
+<ellipse cx="70" cy="94" rx="4.8" ry="6.2" fill="#2A1B3D"/>
+<circle cx="51.7" cy="91.6" r="1.8" fill="#fff"/><circle cx="71.7" cy="91.6" r="1.8" fill="#fff"/>
+<ellipse cx="42" cy="102" rx="5" ry="3.2" fill="#FF8FA3" opacity=".8"/>
+<ellipse cx="78" cy="102" rx="5" ry="3.2" fill="#FF8FA3" opacity=".8"/>
+<path d="M53 101Q60 109.5 67 101" stroke="#2A1B3D" stroke-width="3" stroke-linecap="round" fill="none"/>
+</symbol><symbol id="wordmark" viewBox="0 0 285 100"><g transform="translate(0 6)" fill="none" stroke="#0A0630" stroke-opacity=".38" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 0)"><path d="M25 19V81H45C81 81 81 19 45 19Z"/></g><g transform="translate(-16 0)"><path d="M106 41V81"/><path d="M106 57C106 43 118 37 132 41"/></g><g transform="translate(-20 0)"><circle cx="167" cy="61" r="20"/><path d="M187 41V81"/></g><g transform="translate(-24 0)"><path d="M214 41L230 81L246 55L262 81L278 41"/></g></g><g transform="translate(0 0)"><g fill="none" stroke="#FF4F7B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 19V81H45C81 81 81 19 45 19Z"/></g></g><g transform="translate(-16 0)"><g fill="none" stroke="#FFB020" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M106 41V81"/><path d="M106 57C106 43 118 37 132 41"/></g></g><g transform="translate(-20 0)"><g fill="none" stroke="#2EE59D" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><circle cx="167" cy="61" r="20"/><path d="M187 41V81"/></g></g><g transform="translate(-24 0)"><g fill="none" stroke="#38BDF8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M214 41L230 81L246 55L262 81L278 41"/></g></g><g transform="translate(-2.4 -2.8)" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 0)"><path d="M25 19V81H45C81 81 81 19 45 19Z"/></g><g transform="translate(-16 0)"><path d="M106 41V81"/><path d="M106 57C106 43 118 37 132 41"/></g><g transform="translate(-20 0)"><circle cx="167" cy="61" r="20"/><path d="M187 41V81"/></g><g transform="translate(-24 0)"><path d="M214 41L230 81L246 55L262 81L278 41"/></g></g><path d="M268 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFE27A"/></symbol></defs></svg>
   <div id="home" aria-label="Choose how to draw">
+    <div id="home-bg" aria-hidden="true"><svg viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+  <circle cx="230" cy="250" r="46" stroke="#FF4FD8" stroke-width="9"/>
+  <path d="M960 240l22 -22M960 218l22 22" stroke="#38BDF8" stroke-width="9"/>
+  <path d="M170 700c20-28 40 28 60 0s40 28 60 0" stroke="#FFD23F" stroke-width="9"/>
+  <path d="M900 930l46-14-20 44z" stroke="#2EE59D" stroke-width="9"/>
+  <circle cx="1010" cy="620" r="22" stroke="#FF8A3D" stroke-width="8"/>
+  <path d="M300 980l16 -16M300 964l16 16" stroke="#FF4F7B" stroke-width="8"/>
+  <path d="M760 160c18-24 36 24 54 0s36 24 54 0" stroke="#7B5CFF" stroke-width="9" opacity=".9"/>
+  <circle cx="610" cy="1040" r="30" stroke="#38BDF8" stroke-width="8"/>
+  <path d="M210 460l30-8-14 28z" stroke="#FFB020" stroke-width="8"/>
+</g>
+<g fill="#fff">
+  <path class="tw tw1" d="M520 190l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" opacity=".8"/>
+  <path class="tw tw3" d="M1040 420l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FFE27A" opacity=".85"/>
+  <path class="tw tw2" d="M130 880l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#9BE7FF" opacity=".85"/>
+  <path class="tw tw4" d="M720 1060l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" opacity=".7"/>
+  <circle class="tw tw2" cx="400" cy="120" r="5" opacity=".7"/><circle class="tw tw4" cx="1090" cy="800" r="6" fill="#FF9BEA" opacity=".8"/><circle class="tw tw1" cx="90" cy="520" r="5" fill="#FFE27A" opacity=".8"/>
+</g>
+</svg></div>
+    <header id="home-brand">
+      <span class="home-mascot" aria-hidden="true"><svg viewBox="0 0 120 160"><use href="#cray"></use></svg></span>
+      <h1 class="home-logo"><span class="sr-only">Draw</span><svg viewBox="0 0 285 100" aria-hidden="true"><use href="#wordmark"></use></svg></h1>
+    </header>
     <div id="home-choices">
       <button type="button" id="home-sparkly" aria-label="Sparkly">
-        <div class="home-art" aria-hidden="true">
-          <svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet">
-            <path d="M18 118C40 40 78 36 110 88S168 150 222 58" fill="none" stroke="#00C8FF" stroke-opacity="0.18" stroke-width="22" stroke-linecap="round"></path>
-            <path d="M18 118C40 40 78 36 110 88S168 150 222 58" fill="none" stroke="#FF4FD8" stroke-opacity="0.22" stroke-width="16" stroke-linecap="round"></path>
-            <path d="M18 118C40 40 78 36 110 88S168 150 222 58" fill="none" stroke="#00C8FF" stroke-opacity="0.7" stroke-width="8" stroke-linecap="round"></path>
-            <path d="M18 118C40 40 78 36 110 88S168 150 222 58" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"></path>
-            <path d="M28 54C50 24 80 30 96 58" fill="none" stroke="#FFE600" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round"></path>
-            <path d="M28 54C50 24 80 30 96 58" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
-            <path d="M200 22l4.2 10.2 10.8 4.2-10.8 4.2L200 51l-4.2-10.4-10.8-4.2 10.8-4.2Z" fill="#FFFFFF"></path>
-            <path d="M52 20l2.6 6.4 6.8 2.6-6.8 2.6L52 38l-2.6-6.4-6.8-2.6 6.8-2.6Z" fill="#FFF2A8"></path>
-            <path d="M150 118l3.4 8.2 8.6 3.4-8.6 3.4L150 141l-3.4-8.2-8.6-3.4 8.6-3.4Z" fill="#FFFFFF"></path>
-            <path d="M88 132l2.2 5.2 5.6 2.2-5.6 2.2L88 147l-2.2-5.2-5.6-2.2 5.6-2.2Z" fill="#FFF2A8"></path>
-          </svg>
-        </div>
+        <div class="home-art" aria-hidden="true"><svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 122C40 36 80 32 112 88S170 154 224 54" stroke="#7B5CFF" stroke-opacity=".30" stroke-width="26"/>
+  <path d="M16 122C40 36 80 32 112 88S170 154 224 54" stroke="#FF4FD8" stroke-opacity=".34" stroke-width="18"/>
+  <path d="M16 122C40 36 80 32 112 88S170 154 224 54" stroke="#00C8FF" stroke-opacity=".85" stroke-width="9"/>
+  <path d="M16 122C40 36 80 32 112 88S170 154 224 54" stroke="#FFFFFF" stroke-width="3.4"/>
+  <path d="M26 56C48 22 82 28 98 58" stroke="#FFE600" stroke-opacity=".9" stroke-width="7"/>
+  <path d="M26 56C48 22 82 28 98 58" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M30 142C60 124 92 152 132 132S190 108 216 126" stroke="#FF4FD8" stroke-opacity=".85" stroke-width="6"/>
+  <path d="M30 142C60 124 92 152 132 132S190 108 216 126" stroke="#FFFFFF" stroke-width="2"/>
+</g>
+<path class="tw tw1" d="M200 20l4.4 10.6 11.2 4.4-11.2 4.4L200 50l-4.4-10.6-11.2-4.4 11.2-4.4Z" fill="#FFFFFF"/>
+<path class="tw tw2" d="M52 18l2.8 6.8 7.2 2.8-7.2 2.8L52 38l-2.8-6.8-7.2-2.8 7.2-2.8Z" fill="#FFF2A8"/>
+<path class="tw tw3" d="M150 112l3.6 8.6 9 3.6-9 3.6-3.6 8.6-3.6-8.6-9-3.6 9-3.6Z" fill="#FFFFFF"/>
+<path class="tw tw4" d="M88 134l2.4 5.6 5.8 2.4-5.8 2.4-2.4 5.6-2.4-5.6-5.8-2.4 5.8-2.4Z" fill="#FFF2A8"/>
+<path class="tw tw2" d="M226 100l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2Z" fill="#9BE7FF"/>
+<circle class="tw tw3" cx="118" cy="22" r="2.6" fill="#FF9BEA"/><circle class="tw tw1" cx="12" cy="92" r="2.2" fill="#9BE7FF"/><circle class="tw tw4" cx="176" cy="160" r="2.4" fill="#FFF2A8"/>
+</svg></div>
         <span class="home-word">Sparkly</span>
       </button>
       <button type="button" id="home-colouring" aria-label="Colouring">
-        <div class="home-art" aria-hidden="true">
-          <svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet">
-            <path d="M20 148c20-8 40 6 62 0s40-10 62 0 44 8 76-2" fill="none" stroke="#2E9E3E" stroke-width="7" stroke-linecap="round"></path>
-            <path d="M20 148c20-8 40 6 62 0s40-10 62 0 44 8 76-2" fill="none" stroke="#2E9E3E" stroke-opacity="0.35" stroke-width="14" stroke-linecap="round"></path>
-            <path d="M70 130V84h100v46" fill="none" stroke="#5A6578" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M62 86L120 36l58 50" fill="none" stroke="#5A6578" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M158 60V40h22v32" fill="none" stroke="#5A6578" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <rect x="86" y="96" width="28" height="22" rx="2" fill="none" stroke="#5A6578" stroke-width="3.2"></rect>
-            <rect x="130" y="96" width="28" height="22" rx="2" fill="none" stroke="#5A6578" stroke-width="3.2"></rect>
-            <path d="M108 130v-18h24v18" fill="none" stroke="#5A6578" stroke-width="3.2" stroke-linejoin="round"></path>
-            <path d="M68 78C90 48 120 42 148 62S170 48 186 70" fill="none" stroke="#E5322D" stroke-width="8" stroke-linecap="round"></path>
-            <path d="M90 104h20M90 112h20" fill="none" stroke="#1E88E5" stroke-width="4" stroke-linecap="round"></path>
-            <path d="M134 104h20M134 112h20" fill="none" stroke="#1E88E5" stroke-width="4" stroke-linecap="round"></path>
-            <circle cx="200" cy="36" r="16" fill="none" stroke="#F5B800" stroke-width="4"></circle>
-            <path d="M200 14v6M200 52v6M178 36h6M216 36h6M185 21l4 4M211 47l4 4M185 51l4-4M211 25l4-4" stroke="#F5B800" stroke-width="3" stroke-linecap="round"></path>
-          </svg>
-        </div>
+        <div class="home-art" aria-hidden="true"><svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet">
+<g stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="204" cy="34" r="15" fill="#FFD23F"/>
+  <g stroke="#FFB020" stroke-width="3.6" fill="none"><path d="M204 8v7M204 53v7M178 34h7M223 34h7M186 16l5 5M217 47l5 5M186 52l5-5M217 21l5-5"/></g>
+  <circle cx="199" cy="31" r="1.8" fill="#6B3B00"/><circle cx="209" cy="31" r="1.8" fill="#6B3B00"/><path d="M199 38q5 5 10 0" stroke="#6B3B00" stroke-width="2" fill="none"/>
+  <path d="M26 56c-8 0-12-6-10-11 2-6 9-8 14-5 2-7 12-9 18-3 6-5 16 0 15 8 7 0 10 6 7 11-2 3-5 4-9 4z" fill="#CFE8FF" stroke="#9CCBF5" stroke-width="2.4"/>
+  <path d="M14 150c14-8 28 4 46-2s30-8 46 0 36 8 62-2 26 0 38-4" stroke="#33B14B" stroke-width="9" fill="none"/>
+  <path d="M14 150c14-8 28 4 46-2s30-8 46 0 36 8 62-2 26 0 38-4" stroke="#8FE29E" stroke-width="3" fill="none" stroke-opacity=".8"/>
+  <rect x="72" y="86" width="96" height="58" rx="5" fill="#FFF3D9" stroke="#4B4A6A" stroke-width="4"/>
+  <path d="M60 90L120 38l60 52" fill="#FFF3D9" stroke="#4B4A6A" stroke-width="4"/>
+  <path d="M150 62V42h22v36" fill="#FFF3D9" stroke="#4B4A6A" stroke-width="4"/>
+  <path d="M74 84C94 56 120 48 148 66S172 56 184 74" stroke="#FF4F6D" stroke-width="10" fill="none"/>
+  <path d="M82 76l60-28M92 84l56-26" stroke="#FF4F6D" stroke-width="5" fill="none" stroke-opacity=".0"/>
+  <rect x="84" y="98" width="28" height="22" rx="3" fill="#BFE3FF" stroke="#4B4A6A" stroke-width="3.2"/>
+  <path d="M84 109h28M98 98v22" stroke="#4B4A6A" stroke-width="2.4"/>
+  <rect x="128" y="98" width="28" height="22" rx="3" fill="#BFE3FF" stroke="#4B4A6A" stroke-width="3.2"/>
+  <path d="M128 109h28M142 98v22" stroke="#4B4A6A" stroke-width="2.4"/>
+  <path d="M104 144v-24a8 8 0 0 1 16 0v24" fill="#FFD23F" stroke="#4B4A6A" stroke-width="3.2"/>
+  <circle cx="115" cy="132" r="1.8" fill="#4B4A6A"/>
+</g>
+<g transform="translate(176 120) rotate(32)"><rect x="-6" y="-24" width="12" height="40" rx="3" fill="#FF3D5E"/><path d="M-6 -24L0 -34L6 -24Z" fill="#FF8D9B"/><rect x="-6" y="-12" width="12" height="9" fill="#FFF3D9"/></g>
+</svg></div>
         <span class="home-word">Colouring</span>
       </button>
     </div>
@@ -1019,38 +1523,14 @@
   <div id="app">
     <aside id="palette">
       <div id="nav">
-        <button type="button" class="tool" id="home-btn" aria-label="Home">
-          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-            <path d="M6 16L17 7l11 9" fill="none" stroke="#f4f4f6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M9 15.5V26h16V15.5" fill="none" stroke="#f4f4f6" stroke-width="2.4" stroke-linejoin="round"></path>
-            <path d="M14 26v-7h6v7" fill="none" stroke="#f4f4f6" stroke-width="2.2" stroke-linejoin="round"></path>
-          </svg>
-        </button>
+        <button type="button" class="tool" id="home-btn" aria-label="Home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M6.5 19.5L20 8l13.5 11.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.2"/><path d="M10.5 18.5V31a3 3 0 0 0 3 3h13a3 3 0 0 0 3-3V18.5" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M16.5 34v-7.5a3.5 3.5 0 0 1 7 0V34" fill="#FFD23F"/></svg></button>
       </div>
       <div id="colors"></div>
       <div id="tools">
-        <button type="button" class="tool size" data-size="3" aria-label="Thin brush" id="size-s">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="3" fill="#f4f4f6"></circle>
-          </svg>
-        </button>
-        <button type="button" class="tool size selected" data-size="5" aria-label="Medium brush" id="size-m">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="5" fill="#f4f4f6"></circle>
-          </svg>
-        </button>
-        <button type="button" class="tool size" data-size="7" aria-label="Thick brush" id="size-l">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="7" fill="#f4f4f6"></circle>
-          </svg>
-        </button>
-        <button type="button" class="tool" id="eraser" aria-label="Eraser">
-          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-            <rect x="8" y="16" width="22" height="14" rx="3" transform="rotate(-35 19 23)" fill="#F4A7B9"></rect>
-            <rect x="8" y="16" width="8" height="14" rx="2" transform="rotate(-35 19 23)" fill="#F6F1EA"></rect>
-            <path d="M7 32h26" stroke="#f4f4f6" stroke-width="2" stroke-linecap="round" fill="none"></path>
-          </svg>
-        </button>
+        <button type="button" class="tool size" data-size="3" aria-label="Thin brush" id="size-s"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/></svg></button>
+        <button type="button" class="tool size selected" data-size="5" aria-label="Medium brush" id="size-m"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="6.5"/></svg></button>
+        <button type="button" class="tool size" data-size="7" aria-label="Thick brush" id="size-l"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="11"/></svg></button>
+        <button type="button" class="tool" id="eraser" aria-label="Eraser"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-38 20 19)"><rect x="6.5" y="11.5" width="27" height="16" rx="4.5" fill="#FF8FB1"/><path d="M11 11.5h7v16h-7a4.5 4.5 0 0 1-4.5-4.5v-7a4.5 4.5 0 0 1 4.5-4.5Z" fill="#fff"/></g><path d="M9 34h22" stroke="#fff" stroke-opacity=".65" stroke-width="2.8" stroke-linecap="round"/></svg></button>
       </div>
     </aside>
     <div id="stage">
@@ -1058,55 +1538,19 @@
       <canvas id="fx"></canvas>
       <div id="flash"></div>
       <div id="cursor"></div>
-      <button type="button" class="corner-btn" id="gallery" aria-label="Saved pictures">
-        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-          <rect x="5" y="7" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
-          <rect x="18" y="7" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
-          <rect x="5" y="20" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
-          <rect x="18" y="20" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"></rect>
-        </svg>
-        <span id="gallery-count">0</span>
-      </button>
-      <button type="button" class="corner-btn" id="templates" aria-label="Picture templates">
-        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-          <path d="M17 5.5c3 0 5 2 5 4.2 0 2.2-1.3 3.6-3.2 5.1-.7.6-1.2 1.2-1.3 2.2v.8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>
-          <circle cx="17" cy="21.6" r="1.5" fill="#fff"></circle>
-          <path d="M13 5.8C9.4 7.2 7 10.8 7 15c0 5.5 4.5 10 10 10s10-4.5 10-10c0-1.6-.4-3.1-1.1-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
-        </svg>
-      </button>
-      <button type="button" class="corner-btn" id="tmpl-clear" aria-label="Remove template">
-        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-          <rect x="6" y="7" width="18" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2"></rect>
-          <path d="M11 12l8 8M19 12l-8 8" fill="none" stroke="#FF6B86" stroke-width="2.2" stroke-linecap="round"></path>
-        </svg>
-      </button>
-      <button type="button" class="corner-btn" id="done" aria-label="Finished" disabled>
-        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-          <path d="M8.5 18.5l6.5 6.5 12.5-15" fill="none" stroke="#39FF14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-      </button>
+      <button type="button" class="corner-btn" id="gallery" aria-label="Saved pictures"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="5.5" width="23" height="18" rx="4" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2.4" transform="rotate(9 23.5 14.5)"/><rect x="5.5" y="12.5" width="25" height="21" rx="4.5" fill="#3B2FA0" stroke="#fff" stroke-width="2.8"/><circle cx="13.5" cy="20.5" r="2.7" fill="#FFD23F"/><path d="M7.5 31.5L15 24l5 5 4-4 5.5 6.5Z" fill="#2EE59D"/></svg><span id="gallery-count">0</span></button>
+      <button type="button" class="corner-btn" id="templates" aria-label="Picture templates"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4.5 5.5"><path d="M6.5 21L19 9.5 31.5 21"/><path d="M10.5 19v13.5h17V19"/><path d="M16 32.5v-7h6v7"/></g><path d="M31 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFD23F"/></svg></button>
+      <button type="button" class="corner-btn" id="tmpl-clear" aria-label="Remove template"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="7" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M15 15l10 10M25 15L15 25" stroke="#FF7A95" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+      <button type="button" class="corner-btn" id="done" aria-label="Finished" disabled><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><path d="M9.5 21.5l7.5 7.5 13.5-17" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div id="review" aria-hidden="true">
         <div id="review-bar">
-          <button type="button" class="review-btn" id="review-back" aria-label="Keep drawing">
-            <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-              <path d="M18 6L8 15l10 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </button>
-          <button type="button" class="review-btn" id="review-save" aria-label="Save to gallery">
-            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-              <rect x="8" y="12" width="20" height="20" rx="3" fill="none" stroke="#39FF14" stroke-width="2.6"></rect>
-              <path d="M24 26h10v10H24z" fill="none" stroke="#39FF14" stroke-width="2.6"></path>
-              <path d="M29 30v6M26 33h6" stroke="#39FF14" stroke-width="2.6" stroke-linecap="round"></path>
-            </svg>
-          </button>
+          <button type="button" class="review-btn" id="review-back" aria-label="Keep drawing"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M20 7L10 17l10 10" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.6"/></svg></button>
+          <button type="button" class="review-btn" id="review-save" aria-label="Save to gallery"><svg width="52" height="52" viewBox="0 0 44 44" aria-hidden="true"><rect x="5.5" y="9.5" width="28" height="24" rx="5.5" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="3"/><circle cx="14" cy="18.5" r="3" fill="#FFE27A"/><path d="M7.5 31L16 22.5l5 5 4.5-4.5 6 6.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.8"/><circle cx="33.5" cy="31.5" r="9.5" fill="#fff"/><path d="M33.5 26.5v10M28.5 31.5h10" stroke="#17B35B" stroke-width="3.6" stroke-linecap="round"/></svg></button>
           <button type="button" class="review-btn" id="review-delete" aria-label="Delete picture">
             <svg class="ring" viewBox="0 0 108 108" aria-hidden="true">
               <circle cx="54" cy="54" r="50"></circle>
             </svg>
-            <svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true">
-              <path d="M8 11h18M13 11V8h8v3M11 11l1.2 16h9.6L23 11" fill="none" stroke="#FFB0BE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-              <path d="M15 15v8M19 15v8" fill="none" stroke="#FFB0BE" stroke-width="2.2" stroke-linecap="round"></path>
-            </svg>
+            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 12h22M15 12V8.5h10V12" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path d="M12 12l1.4 20h13.2L28 12" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M17 17.5v10M23 17.5v10" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.6"/></svg>
           </button>
         </div>
       </div>
@@ -1115,69 +1559,34 @@
   <div id="backdrop"></div>
   <aside id="drawer" aria-hidden="true" aria-label="Saved pictures">
     <div id="drawer-head">
-      <button type="button" id="drawer-close" aria-label="Close gallery">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-          <path d="M7 7l12 12M19 7L7 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
-        </svg>
-      </button>
+      <h2 id="drawer-title"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#cray"></use></svg><span>My Pictures</span></h2>
+      <button type="button" id="drawer-close" aria-label="Close gallery"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6.5 6.5l13 13M19.5 6.5l-13 13" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.2"/></svg></button>
     </div>
-    <div id="gallery-empty">No pictures yet</div>
+    <div id="gallery-empty"><svg viewBox="0 0 220 170" aria-hidden="true"><rect x="86" y="30" width="116" height="104" rx="18" fill="#fff" fill-opacity=".08" stroke="#B9B4E6" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/><path d="M106 112l22-24 16 16 12-12 24 26" fill="none" stroke="#B9B4E6" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="62" r="9" fill="#FFD23F" opacity=".9"/><g transform="translate(0 18) scale(.72)"><use href="#cray"></use></g></svg><p class="ge-title">No pictures yet</p><p class="ge-sub">Draw something, then tap the tick to keep it here.</p></div>
     <div id="gallery-grid"></div>
   </aside>
   <div id="viewer" aria-hidden="true">
-    <button type="button" id="viewer-close" aria-label="Close picture">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-        <path d="M7 7l12 12M19 7L7 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
-      </svg>
-    </button>
+    <button type="button" id="viewer-close" aria-label="Close picture"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6.5 6.5l13 13M19.5 6.5l-13 13" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.2"/></svg></button>
     <img id="viewer-img" alt="Saved picture">
     <div id="viewer-bar">
-      <button type="button" class="viewer-btn" id="viewer-download" aria-label="Download picture">
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <path d="M11 3v10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
-          <path d="M6.5 9.5L11 14l4.5-4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-          <path d="M4 17h14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
-        </svg>
-      </button>
-      <button type="button" class="viewer-btn" id="viewer-delete" aria-label="Delete from gallery">
-        <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
-          <path d="M8 11h18M13 11V8h8v3M11 11l1.2 16h9.6L23 11" fill="none" stroke="#FFB0BE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-          <path d="M15 15v8M19 15v8" fill="none" stroke="#FFB0BE" stroke-width="2.2" stroke-linecap="round"></path>
-        </svg>
-      </button>
+      <button type="button" class="viewer-btn" id="viewer-download" aria-label="Download picture"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v13M8.5 12.5L14 18l5.5-5.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path d="M6 22.5h16" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/></svg></button>
+      <button type="button" class="viewer-btn" id="viewer-delete" aria-label="Delete from gallery"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 12h22M15 12V8.5h10V12" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path d="M12 12l1.4 20h13.2L28 12" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M17 17.5v10M23 17.5v10" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.6"/></svg></button>
     </div>
   </div>
   <div id="confirm" aria-hidden="true">
     <div id="confirm-box">
-      <button type="button" class="confirm-btn" id="confirm-cancel" aria-label="Cancel">
-        <svg width="32" height="32" viewBox="0 0 26 26" aria-hidden="true">
-          <path d="M7 7l12 12M19 7L7 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
-        </svg>
-      </button>
-      <button type="button" class="confirm-btn" id="confirm-ok" aria-label="Confirm delete">
-        <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true">
-          <path d="M8 11h18M13 11V8h8v3M11 11l1.2 16h9.6L23 11" fill="none" stroke="#FFB0BE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-          <path d="M15 15v8M19 15v8" fill="none" stroke="#FFB0BE" stroke-width="2.2" stroke-linecap="round"></path>
-        </svg>
-      </button>
+      <button type="button" class="confirm-btn" id="confirm-cancel" aria-label="Cancel"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6.5 6.5l13 13M19.5 6.5l-13 13" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.2"/></svg></button>
+      <button type="button" class="confirm-btn" id="confirm-ok" aria-label="Confirm delete"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 12h22M15 12V8.5h10V12" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path d="M12 12l1.4 20h13.2L28 12" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M17 17.5v10M23 17.5v10" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.6"/></svg></button>
     </div>
   </div>
   <div id="tmpl-panel" aria-hidden="true" aria-label="Picture templates">
     <div id="tmpl-head">
-      <button type="button" id="tmpl-close" aria-label="Close templates">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-          <path d="M7 7l12 12M19 7L7 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
-        </svg>
-      </button>
+      <h2 id="tmpl-title"><span class="tt-ico"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4.5 5.5"><path d="M6.5 21L19 9.5 31.5 21"/><path d="M10.5 19v13.5h17V19"/><path d="M16 32.5v-7h6v7"/></g><path d="M31 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFD23F"/></svg></span><span>Stencils</span></h2>
+      <button type="button" id="tmpl-close" aria-label="Close templates"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6.5 6.5l13 13M19.5 6.5l-13 13" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.2"/></svg></button>
     </div>
     <div id="tmpl-search-row">
-      <input id="tmpl-query" type="text" maxlength="40" placeholder="house, dog, cat..." autocomplete="off" autocapitalize="none" autocorrect="on" spellcheck="true" enterkeyhint="go" aria-label="Type a picture word">
-      <button type="button" id="tmpl-go" aria-label="Find picture">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" fill="none" stroke="#39FF14" stroke-width="2.3"></circle>
-          <path d="M16 16l5 5" fill="none" stroke="#39FF14" stroke-width="2.3" stroke-linecap="round"></path>
-        </svg>
-      </button>
+      <input id="tmpl-query" type="text" maxlength="40" placeholder="Type a word: house, dog, cat..." autocomplete="off" autocapitalize="none" autocorrect="on" spellcheck="true" enterkeyhint="go" aria-label="Type a picture word">
+      <button type="button" id="tmpl-go" aria-label="Find picture"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path d="M18 18l6 6" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.2"/></svg></button>
     </div>
     <div id="tmpl-try">Try one of these</div>
     <div id="tmpl-grid"></div>
@@ -2399,7 +2808,7 @@
   function coreWidth(s) { return Math.max(1.3, s * 0.55); }
 
   function glowShadow(hex) {
-    return '0 0 0 2px #07070A, 0 0 0 5px ' + hex + ', 0 0 18px 4px ' + hex;
+    return '0 0 0 3px #1B1650, 0 0 0 6px #FFFFFF, 0 0 22px 6px ' + hex;
   }
 
   COLORS.forEach(function (c, i) {
@@ -4082,7 +4491,7 @@
     for (i = 0; i < cards.length; i++) {
       id = cards[i].getAttribute('data-tmpl');
       if (showAll || allow[id]) {
-        cards[i].style.display = 'inline-block';
+        cards[i].style.display = '';
       } else {
         cards[i].style.display = 'none';
       }
