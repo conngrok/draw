@@ -1,5 +1,5 @@
 /* Draw service worker: keeps the page working offline after the first visit. */
-var CACHE = 'draw-v8';
+var CACHE = 'draw-v9';
 var ASSETS = [
   './',
   './index.html',
