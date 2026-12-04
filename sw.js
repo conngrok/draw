@@ -1,5 +1,5 @@
 /* Draw service worker: keeps the page working offline after the first visit. */
-var CACHE = 'draw-v9';
+var CACHE = 'draw-v10';
 var ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,10 @@ var ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './favicon.png'
+  './favicon.png',
+  './fonts/fredoka-latin.woff2',
+  './icon-maskable-192.png',
+  './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', function (event) {
