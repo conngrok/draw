@@ -83,6 +83,7 @@
     }
     .corner-btn {
       position: absolute;
+      box-sizing: border-box;
       width: 72px;
       height: 72px;
       min-width: 72px;
@@ -147,7 +148,11 @@
       box-shadow: 0 0 16px 2px rgba(57, 255, 20, 0.5);
     }
 
-    #app.reviewing #palette,
+    /* Keep the palette's space so the page does not jump and shift the stencil. */
+    #app.reviewing #palette {
+      visibility: hidden;
+      pointer-events: none;
+    }
     #app.reviewing #done,
     #app.reviewing #gallery,
     #app.reviewing #cursor {
@@ -196,11 +201,6 @@
       -webkit-tap-highlight-color: transparent;
     }
     #review-back {
-      width: 64px;
-      height: 64px;
-      min-width: 64px;
-      min-height: 64px;
-      margin-right: 20px;
       background: #1A1C24;
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
       color: #fff;
@@ -322,18 +322,12 @@
       cursor: pointer;
       font-size: 12px;
     }
-    .gallery-thumb:after {
-      content: "";
-      display: block;
-      padding-top: 100%;
-    }
     .gallery-thumb img {
-      position: absolute;
-      top: 0;
-      left: 0;
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      vertical-align: top;
+      object-fit: contain;
     }
     #gallery-empty {
       display: none;
@@ -819,10 +813,6 @@
     #tmpl-clear {
       top: calc(8px + 72px + 10px + env(safe-area-inset-top, 0px));
       left: calc(8px + 72px + 10px + env(safe-area-inset-left, 0px));
-      width: 64px;
-      height: 64px;
-      min-width: 64px;
-      min-height: 64px;
       display: none;
     }
     #tmpl-clear.show {
@@ -1092,7 +1082,7 @@
       </button>
       <button type="button" class="corner-btn" id="done" aria-label="Finished" disabled>
         <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-          <path d="M8 19l7 7 13-16" fill="none" stroke="#39FF14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.5 18.5l6.5 6.5 12.5-15" fill="none" stroke="#39FF14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
       </button>
       <div id="review" aria-hidden="true">
@@ -2659,7 +2649,8 @@
       lastRandom: '',
       randomMode: false,
       erasing: false,
-      size: 5
+      size: 5,
+      fit: null
     };
   }
   var bags = { sparkly: emptyBag(), colouring: emptyBag() };
@@ -2675,7 +2666,8 @@
       lastRandom: lastRandom,
       randomMode: randomMode,
       erasing: erasing,
-      size: size
+      size: size,
+      fit: copyFit(pictureFit)
     };
   }
 
@@ -2721,6 +2713,7 @@
     var b = bags[name] || emptyBag();
     strokes = b.strokes;
     currentTemplate = name === 'colouring' ? b.template : null;
+    if (b.fit && pictureFit) remapPicture(b.fit, pictureFit);
     colorSlot = b.colorSlot;
     color = b.color;
     lastRandom = b.lastRandom;
@@ -2805,6 +2798,63 @@
     c.globalAlpha = 1;
   }
 
+  /* The stencil is fitted into a 200x200 box with a 10% margin. Strokes are
+     stored in the same space, so a resize (or rotating the iPad) moves the
+     colouring with the outline instead of leaving it behind. */
+  var pictureFit = null;
+
+  function computeFit(cssW, cssH) {
+    var pad = Math.min(cssW, cssH) * 0.10;
+    var scale = Math.min((cssW - pad * 2) / 200, (cssH - pad * 2) / 200);
+    if (!(scale > 0)) scale = 0;
+    return {
+      cssW: cssW,
+      cssH: cssH,
+      scale: scale,
+      ox: (cssW - 200 * scale) / 2,
+      oy: (cssH - 200 * scale) / 2
+    };
+  }
+
+  function copyFit(f) {
+    if (!f) return null;
+    return { cssW: f.cssW, cssH: f.cssH, scale: f.scale, ox: f.ox, oy: f.oy };
+  }
+
+  function mapPoint(p, from, to) {
+    return {
+      x: to.ox + (p.x - from.ox) * (to.scale / from.scale),
+      y: to.oy + (p.y - from.oy) * (to.scale / from.scale)
+    };
+  }
+
+  function remapPicture(from, to) {
+    if (!from || !to || !from.scale || !to.scale) return;
+    if (from.ox === to.ox && from.oy === to.oy && from.scale === to.scale) return;
+    var k = to.scale / from.scale;
+    function mapStroke(stroke) {
+      var i;
+      for (i = 0; i < stroke.points.length; i++) {
+        stroke.points[i] = mapPoint(stroke.points[i], from, to);
+      }
+      stroke.size = stroke.size * k;
+      if (stroke._pg) delete stroke._pg;
+      if (stroke._sp) delete stroke._sp;
+    }
+    var i, id, p, np;
+    for (i = 0; i < strokes.length; i++) mapStroke(strokes[i]);
+    for (id in active) {
+      if (active.hasOwnProperty(id)) mapStroke(active[id]);
+    }
+    for (i = 0; i < particles.length; i++) {
+      p = particles[i];
+      np = mapPoint(p, from, to);
+      p.x = np.x;
+      p.y = np.y;
+      p.s = p.s * k;
+    }
+  }
+
   function resizeCanvas() {
     var rect = canvas.getBoundingClientRect();
     var cssW = Math.max(1, rect.width);
@@ -2812,6 +2862,13 @@
     dpr = window.devicePixelRatio || 1;
     if (dpr > 3) dpr = 3;
     if (dpr < 1) dpr = 1;
+    var nextFit = computeFit(cssW, cssH);
+    /* Only remap the strokes of the page that is on screen. Pages parked
+       in a bag keep their own fit and are remapped when that page is opened. */
+    if (pictureFit && (currentMode === 'sparkly' || currentMode === 'colouring')) {
+      remapPicture(pictureFit, nextFit);
+    }
+    pictureFit = nextFit;
     var w = Math.round(cssW * dpr);
     var h = Math.round(cssH * dpr);
     canvas.width = w;
@@ -3921,13 +3978,11 @@
     if (!currentTemplate) return;
     var t = templateById(currentTemplate);
     if (!t) return;
-    var cssW = canvas.width / dpr;
-    var cssH = canvas.height / dpr;
-    var pad = Math.min(cssW, cssH) * 0.10;
-    var scale = Math.min((cssW - pad * 2) / 200, (cssH - pad * 2) / 200);
+    var fit = pictureFit || computeFit(canvas.width / dpr, canvas.height / dpr);
+    var scale = fit.scale;
     if (scale <= 0) return;
-    var ox = (cssW - 200 * scale) / 2;
-    var oy = (cssH - 200 * scale) / 2;
+    var ox = fit.ox;
+    var oy = fit.oy;
     var c = tmplCtx;
     var i, j, paths = [];
     for (i = 0; i < t.paths.length; i++) {
@@ -4203,6 +4258,9 @@
     setTemplate: setTemplate,
     clearTemplate: clearTemplate,
     getTemplate: function () { return currentTemplate; },
+    getTemplateFit: function () {
+      return pictureFit ? { ox: pictureFit.ox, oy: pictureFit.oy, scale: pictureFit.scale, cssW: pictureFit.cssW, cssH: pictureFit.cssH } : null;
+    },
     listTemplates: function () {
       var out = [], i;
       for (i = 0; i < TEMPLATES.length; i++) {
